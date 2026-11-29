@@ -1,18 +1,14 @@
 ---
 name: ho-rethink
 description: >-
-  Re-evaluate a position the agent is anchored on, such as an implementation defended by its spec, from evidence and first principles, escalating to a fresh subagent when needed. Use only when the user explicitly invokes "ho-rethink".
+  Re-evaluate a position the agent is anchored on, such as an implementation defended by its spec, from evidence and first principles. Use only when the user explicitly invokes "ho-rethink".
 ---
 
 # Rethink
 
-The user thinks you are arguing from history rather than merits, such as defending an implementation because an issue or plan specified it, or holding a conclusion because you reached it earlier.
-
 ## Re-evaluate
 
-Set aside where the current choice came from. A spec, plan, or earlier draft written before the implementation, especially one written by an agent, is an earlier guess about the problem, not an authority over it. Restate the problem from the code, the evidence, and the user's actual requirements, and judge the choice from that alone.
-
-If the challenge holds, change the implementation, say which earlier claim was wrong, and point out which part of the spec the change departs from. If the choice still holds, defend it on its merits without citing where it came from.
+Set aside where the current choice came from. A spec, plan, or earlier draft written before the implementation, especially one written by an agent, is an earlier guess about the problem, not an authority over it, and so is a conclusion you reached earlier. Restate the problem from the code, the evidence, and the user's actual requirements, and judge the choice from that alone. Report the restated problem and the verdict.
 
 ## Fresh Eye
 
