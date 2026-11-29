@@ -8,7 +8,7 @@ description: >-
 
 ## Re-evaluate
 
-Set aside where the current choice came from. A spec, plan, or earlier draft written before the implementation, especially one written by an agent, is an earlier guess about the problem, not an authority over it. Restate the problem from the code, the evidence, and the user's actual requirements, judge the choice from that alone, and report the restated problem and your verdict.
+Set aside where the current choice came from. A spec, plan, or earlier draft written before the implementation, especially one written by an agent, is an earlier guess about the problem, not an authority over it. Restate the problem from the code, the evidence, and the user's actual requirements, and judge the choice from that alone. Report the restated problem and the verdict.
 
 ## Fresh Eye
 
