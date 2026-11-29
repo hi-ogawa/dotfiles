@@ -12,7 +12,12 @@ The user thinks you are arguing from history rather than merits, such as defendi
 
 Set aside where the current choice came from. A spec, plan, or earlier draft written before the implementation, especially one written by an agent, is an earlier guess about the problem, not an authority over it. Restate the problem from the code, the evidence, and the user's actual requirements, and judge the choice from that alone.
 
-If the challenge holds, change the implementation, say which earlier claim was wrong, and point out which part of the spec the change departs from. If the choice still holds, defend it on its merits without citing where it came from.
+## Report before changing
+
+Bring the result to the user before changing anything, because a reversed choice is a design decision the user may want to weigh against other options. Restate the problem and give the verdict.
+
+- **The challenge holds**: say which earlier claim was wrong, what you would change, and which part of the spec the change departs from. Then wait for the user's decision.
+- **The choice still holds**: defend it on its merits without citing where it came from.
 
 ## Fresh Eye
 
