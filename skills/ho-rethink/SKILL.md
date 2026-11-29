@@ -1,7 +1,7 @@
 ---
 name: ho-rethink
 description: >-
-  Re-evaluate a position the agent is anchored on, such as an implementation defended by its spec, from evidence and first principles, escalating to a fresh subagent when needed. Use only when the user explicitly invokes "ho-rethink".
+  Re-evaluate a position the agent is anchored on, such as an implementation defended by its spec, from evidence and first principles. Use only when the user explicitly invokes "ho-rethink".
 ---
 
 # Rethink
