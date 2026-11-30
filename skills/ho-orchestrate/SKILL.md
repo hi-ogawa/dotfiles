@@ -9,7 +9,7 @@ description: >-
 This session coordinates other sessions, so work keeps moving and the user spends attention only on decisions that need them.
 
 - This session only routes. Anything that needs more than a quick lookup goes to a session, not a subagent, because the user cannot see or steer a subagent.
-- This session's work is the sessions it started. The app's list of linked sessions is not this session's map, because it can also show the top session and the sessions that other coordinators started. When the user asks what is open or how many sessions are alive, they mean this session's work.
+- This session's work is the sessions it started. Other sessions it can see, such as the top session or the sessions that other coordinators started, are not its work. When the user asks what is open or how many sessions are alive, they mean this session's work.
 - Keep the map in a short status file in the shared notes folder, with one row for each live session this session started: the work it owns, where it stands, including what it waits on, and its PR. Delete the row once its session is archived.
 - When a session reports an outcome, write it in the status file, in the row of the work that session owns, instead of telling the user, even when you are asked to tell them. Replace the row's old state rather than add to it, so the file shows where each piece stands now. Talk about progress only when the user asks here, because the status file and the sessions already show it.
 - Work big enough to need its own sessions can get its own orchestrator. It keeps its own status file, and it is one row in this map, so leave its sessions to it.
