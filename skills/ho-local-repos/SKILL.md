@@ -17,7 +17,7 @@ Infer from the request whether a repository is reference material or the work ta
 
 ## Freshness
 
-A clone shows the code as of its last pull, which can be weeks old. Before using a reference clone as the current code, run `git fetch` and compare `HEAD` with the remote's default branch. Read the current code from `origin/<default>` with `git show` or `git grep`, or from a separate worktree when the task needs a build. Do not pull or switch branches in the clone, because other sessions may be reading it. When the task concerns a released version, such as the behavior of a dependency pinned in a project, read at that version's tag instead. State the commit that findings are based on.
+Clones are updated only now and then, so one can be weeks behind upstream, and other sessions may be reading it at the same time. Findings depend on which code was read, so name the commit they come from.
 
 ## Cloning
 
