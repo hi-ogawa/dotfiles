@@ -12,6 +12,7 @@
   "extensions.ignoreRecommendations": true,
   "git.openRepositoryInParentFolders": "never",
   "git.confirmSync": false,
+  "git.pullTags": false,
   "git.enableSmartCommit": true,
   "explorer.confirmDragAndDrop": false,
   "explorer.confirmPasteNative": false,
