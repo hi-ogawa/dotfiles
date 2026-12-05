@@ -28,15 +28,16 @@ Claude Code manages its own worktrees under `<repo>/.claude/worktrees/` (`claude
 
 The Claude desktop app's file and diff panes show only folders granted to the session. The session's own folder is granted, and Claude grants another with `request_directory` or moves the session with `change_directory`. `permissions.additionalDirectories` in `settings.json` gives Claude Code access but does not grant a folder to the panes, and a shell `cd` does not move them either.
 
-A grant asks the user to trust the folder as a workspace unless it sits inside an already trusted one. Trust is the same per-folder flag the CLI records in `~/.claude.json` when you accept its trust dialog, so trust a folder once per machine by starting `claude` in it:
+A grant asks the user to trust the folder as a workspace unless it sits inside an already trusted one. Trust is the same per-folder flag the CLI records in `~/.claude.json` when you accept its trust dialog, so trust these two folders once per machine by starting `claude` in each and accepting the dialog:
 
 ```bash
+cd ~/code && claude
 cd ~/.local/share/ho-dev-notes && claude
 ```
 
-After that, grants for [ho-dev-notes](../skills/ho-dev-notes/SKILL.md) happen without a prompt and notes open in the file pane. Trusting `~/code/personal` and `~/code/others` the same way covers sibling worktrees from [ho-worktrees](../skills/ho-worktrees/SKILL.md), because each one sits inside a trusted parent.
+Trusting `~/code` covers every repository under it and the sibling worktrees from [ho-worktrees](../skills/ho-worktrees/SKILL.md). Trusting a single repository does not cover its sibling worktrees, because they sit next to it rather than inside it. Trusting the notes folder lets notes from [ho-dev-notes](../skills/ho-dev-notes/SKILL.md) open in the file pane without a prompt.
 
-Trust also lets a project's `.claude/settings.json` apply without a prompt, including hooks that run shell commands. Under `~/code/others` that includes pull requests from outside contributors, so check whether a PR touches `.claude/` or `.mcp.json` (`gh pr diff <N> --name-only`) before starting a session in its worktree.
+Trust also lets a project's `.claude/settings.json` apply without a prompt, including hooks that run shell commands. Under `~/code` that includes code from other people, such as pull requests from outside contributors in `~/code/others` and downloaded reproductions in `~/code/tmp`. Before starting a session in one, check whether it contains or changes `.claude/` or `.mcp.json`. For a pull request, `gh pr diff <N> --name-only` lists the changed files.
 
 ## Notifications
 
