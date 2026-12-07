@@ -34,6 +34,12 @@ Add a screenshot only when the user asks for one. Decide case by case what it sh
 <skill-dir>/scripts/frame-screenshot.sh <input.png> <output.png>
 ```
 
+For terminal output, prefer a fenced text block, because reviewers can copy and search it. When color matters, capture the output with `FORCE_COLOR=1`, because most tools drop colors when they write to a file. Then render it with this skill's other script, which needs `freeze` and ImageMagick and draws its own terminal window frame.
+
+```bash
+<skill-dir>/scripts/render-terminal.sh <input.ansi> <output.png>
+```
+
 Host it in an unlisted gist and embed its raw URL, because `gh` cannot upload an image to a PR description and a committed image would land in the repo.
 
 ```markdown
