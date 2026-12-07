@@ -7,8 +7,8 @@
 # an AppArmor exception for Ubuntu's user namespace restriction), so none
 # of that is reproduced here.
 
-pkgname=claude-desktop
-pkgver=3.6556.2
+pkgname=ho-claude-desktop
+pkgver=18.35363.2
 pkgrel=1
 pkgdesc="Official Claude AI desktop app from Anthropic — Chat and Claude Code, without Cowork"
 arch=('x86_64')
@@ -69,7 +69,10 @@ optdepends=('gnome-keyring: credential storage via Secret Service (GNOME)'
             'xdg-desktop-portal-gtk: portal backend for GTK desktops'
             'xdg-desktop-portal-kde: portal backend for KDE Plasma')
 
-conflicts=('claude' 'claude-desktop-bin')
+# A distinct name keeps AUR helpers from replacing this build with the
+# stock AUR package during a system upgrade.
+provides=('claude-desktop')
+conflicts=('claude' 'claude-desktop' 'claude-desktop-bin')
 
 # makepkg normally strips debug symbols from binaries after package().
 # These are prebuilt Electron/Chromium binaries: stripping can corrupt
@@ -79,10 +82,10 @@ conflicts=('claude' 'claude-desktop-bin')
 options=('!strip' '!debug')
 
 _baseurl="https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop"
-source=("${pkgname}.sh"
-        "${_baseurl}/${pkgname}_${pkgver}_amd64.deb")
+source=("claude-desktop.sh"
+        "${_baseurl}/claude-desktop_${pkgver}_amd64.deb")
 sha256sums=('2b50c019e70b263750255c446bab8db6ab1e50c7396d37ef6547cf118131da65'
-            '0f6ed1f2845c30419b8545a8320676d7464a19f625e05e02919238aa6978ecb4')
+            '524f1235f3d5b49bcd7351569def75c5744155d81db4f1c2d05c42e94f40ea40')
 
 package() {
   # A .deb is an ar archive, which makepkg unpacks like any other source:
@@ -97,7 +100,7 @@ package() {
   # it with a launcher that selects the Wayland backend when appropriate
   # and honours ~/.config/claude-desktop-flags.conf.
   rm -f "$pkgdir/usr/bin/claude-desktop"
-  install -Dm755 "$pkgname.sh" "$pkgdir/usr/bin/claude-desktop"
+  install -Dm755 claude-desktop.sh "$pkgdir/usr/bin/claude-desktop"
 
   # chrome-sandbox is Chromium's setuid sandbox helper: mode 4755
   # (setuid root) lets it create the browser sandbox on kernels where
