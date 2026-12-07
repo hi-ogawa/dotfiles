@@ -34,11 +34,14 @@ Add a screenshot only when the user asks for one. Decide case by case what it sh
 <skill-dir>/scripts/frame-screenshot.sh <input.png> <output.png>
 ```
 
-For terminal output, prefer a fenced text block, because reviewers can copy and search it. When color matters, capture the output with `FORCE_COLOR=1`, because most tools drop colors when they write to a file. Then render it with this skill's other script, which needs `freeze` and ImageMagick and draws its own terminal window frame.
+For terminal output, prefer a fenced text block, because reviewers can copy and search it. When color matters, capture the output with colors forced, because most tools drop them when they write to a file, and render it with `freeze`, which draws its own window frame.
 
 ```bash
-<skill-dir>/scripts/render-terminal.sh <input.ansi> <output.png>
+FORCE_COLOR=1 <command> > output.ansi 2>&1
+freeze output.ansi --language ansi --window -o output.png < /dev/null
 ```
+
+Replace characters that `freeze`'s font lacks, which render as boxes, such as `⎯` with `─`. Run `freeze` with stdin from `/dev/null`, because it waits on stdin when stdin is not a terminal. `freeze` renders at 3x, so resize the image to a scale factor of 1 with `magick output.png -resize 33.333% output.png`.
 
 Host it in an unlisted gist and embed its raw URL, because `gh` cannot upload an image to a PR description and a committed image would land in the repo.
 
