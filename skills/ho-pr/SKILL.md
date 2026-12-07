@@ -34,6 +34,13 @@ Add a screenshot only when the user asks for one. Decide case by case what it sh
 <skill-dir>/scripts/frame-screenshot.sh <input.png> <output.png>
 ```
 
+For terminal output, prefer a fenced text block, because reviewers can copy and search it. When color matters, capture the output with colors forced, because most tools drop them when they write to a file, and render it with this skill's script, which draws its own terminal window frame. The optional last argument is the device scale factor.
+
+```bash
+FORCE_COLOR=1 <command> > output.ansi 2>&1
+npx -y -p playwright node <skill-dir>/scripts/render-terminal.mjs output.ansi output.png [scale]
+```
+
 Host it in an unlisted gist and embed its raw URL, because `gh` cannot upload an image to a PR description and a committed image would land in the repo.
 
 ```markdown
