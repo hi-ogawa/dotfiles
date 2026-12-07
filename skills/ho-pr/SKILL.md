@@ -41,7 +41,7 @@ FORCE_COLOR=1 <command> > output.ansi 2>&1
 freeze output.ansi --language ansi --window -o output.png < /dev/null
 ```
 
-Replace characters that `freeze`'s font lacks, which render as boxes, such as `⎯` with `─`. Run `freeze` with stdin from `/dev/null`, because it waits on stdin when stdin is not a terminal. `freeze` renders at 3x, so resize the image to a scale factor of 1 with `magick output.png -resize 33.333% output.png`.
+Replace characters that `freeze`'s font lacks, which render as boxes, such as `⎯` with `─`. Run `freeze` with stdin from `/dev/null`, because it waits on stdin when stdin is not a terminal. `freeze` renders PNGs at 4x, so resize the image, for example with `magick output.png -resize 25% output.png`, and adjust the size to fit the output.
 
 Host it in an unlisted gist and embed its raw URL, because `gh` cannot upload an image to a PR description and a committed image would land in the repo.
 
