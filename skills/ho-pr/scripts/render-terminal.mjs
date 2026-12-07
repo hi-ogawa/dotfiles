@@ -4,12 +4,6 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
 
-const [input, output, scale = '1'] = process.argv.slice(2)
-
-// `npx -p playwright` puts the package's `.bin` on PATH but not on the module path
-const bin = process.env.PATH.split(':').find((dir) => dir.endsWith('node_modules/.bin'))
-const { chromium } = createRequire(join(bin, '..', 'x.js'))('playwright')
-
 const palette = [
   '#1e1e1e', '#f14c4c', '#23d18b', '#f5f543', '#3b8eea', '#d670d6', '#29b8db', '#cccccc',
   '#666666', '#f14c4c', '#23d18b', '#f5f543', '#3b8eea', '#d670d6', '#29b8db', '#e5e5e5',
@@ -81,8 +75,8 @@ function ansiToHtml(text) {
   return html
 }
 
-const body = ansiToHtml(readFileSync(input, 'utf8').trimEnd())
-const html = `<!doctype html>
+function renderPage(body) {
+  return `<!doctype html>
 <meta charset="utf-8">
 <style>
   body { margin: 0; background: transparent; }
@@ -95,9 +89,21 @@ const html = `<!doctype html>
   <div class="dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
   <pre>${body}</pre>
 </div>`
+}
 
-const browser = await chromium.launch()
-const page = await browser.newPage({ deviceScaleFactor: Number(scale) })
-await page.setContent(html)
-await page.locator('.window').screenshot({ path: output, omitBackground: true })
-await browser.close()
+async function main() {
+  const [input, output, scale = '1'] = process.argv.slice(2)
+
+  // `npx -p playwright` puts the package's `.bin` on PATH but not on the module path
+  const bin = process.env.PATH.split(':').find((dir) => dir.endsWith('node_modules/.bin'))
+  const { chromium } = createRequire(join(bin, '..', 'x.js'))('playwright')
+
+  const html = renderPage(ansiToHtml(readFileSync(input, 'utf8').trimEnd()))
+  const browser = await chromium.launch()
+  const page = await browser.newPage({ deviceScaleFactor: Number(scale) })
+  await page.setContent(html)
+  await page.locator('.window').screenshot({ path: output, omitBackground: true })
+  await browser.close()
+}
+
+main()
