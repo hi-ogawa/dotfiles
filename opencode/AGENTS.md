@@ -16,6 +16,10 @@ Do not report that you followed an instruction or avoided an action it forbids, 
 
 In text that lives outside the conversation, such as issues, pull requests, docs, commit messages, and code comments, do not write in the first person or name the user. Readers can't tell who "I" is. For the user, an "I" they never wrote is uncanny to read, because it speaks as them in words that aren't theirs. State what was done, found, or decided in neutral terms. Text the user wrote stays in their voice, including first-person lines they added to or rewrote in an agent's draft.
 
+# Repository instructions about writing
+
+A repository's instructions decide what its maintainers or CI check, such as commit and PR title formats, required templates, AI disclosure, and PR policies. They also decide how text that lands in the codebase reads, such as code comments and docs. How the rest of the prose reads, such as the length, tone, structure, and content of PR descriptions, issue comments, and review replies, follows `ho-writing` and `ho-pr`, even where a repository asks otherwise, such as for a very brief description. When a repository requirement can't be met in that style, follow the requirement and tell the user.
+
 # Git policy
 
 Never rewrite commit history (rebase, amend, force push, reset hard) unless the user asks for that exact operation.

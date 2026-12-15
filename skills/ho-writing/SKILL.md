@@ -16,6 +16,8 @@ Write plain, simple English that readers at any level of English can follow, inc
 
 Do not hard-wrap prose paragraphs in Markdown.
 
+Do not use a term coined in the code, such as an internal name for a data structure, unless the text defines it, because a reader without the code does not know it.
+
 Name the relation between clauses in words, such as `because`, `so`, `but`, or `which means`, rather than leaving it to a dash, a semicolon, a colon, or a comma the reader could misread. Keep punctuation for structure, such as a colon before a list.
 
 ## Revision

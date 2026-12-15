@@ -22,9 +22,12 @@ A PR is a draft for evaluating a change, so it shows the whole intended change. 
 The goal is a description a reviewer can skim for the most information per line. The points below are defaults that usually serve it, so judge each against the PR at hand and drop or bend any that would only add length.
 
 - Organize the description into `###` sections. `### Why` and `### What` are the minimal starting point, and the rest is a case-by-case call on what helps a reader of this PR, such as a `### Notes` for what explains or qualifies the change, or sections that split a large change by area.
-- Show the change with a minimal snippet, table, list, or diagram when it says more than prose would.
+- Name what changes before saying how, so each section reads without the code or the base PR open.
+- Show the change with a minimal snippet, table, list, or diagram when it says more than prose would. A snippet shows what a caller writes and gets back, not internal data such as an encoded form.
+- Give the reason a user or reviewer cares about, not the test or measurement that revealed it.
 - Leave out routine validation, such as lint, tests, or CI passing, which the checks already show and which says nothing about the change.
 - Prefer behavior a user or reviewer sees over internals such as function names, file paths, or types, because the diff already shows them, and they change with every round of review, so the description would keep going stale. Time updates following the Revision section in `ho-writing`.
+- Before creating the PR, reread the description as a reviewer who has seen neither the code nor this conversation, and rewrite what they could not follow.
 
 ## Screenshots
 
