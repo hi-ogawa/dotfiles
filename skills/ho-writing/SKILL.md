@@ -12,11 +12,11 @@ When the user invokes this skill in a conversation, apply it to your replies as 
 
 Write naturally for a first-time reader, without the awkward or defensive tone that builds up when text is revised alongside code changes. Describe what is, not what changed or what it no longer does.
 
+Write for a reader who has neither the code nor the conversation that produced the text, because the text is all they have. Define a term coined in the code, such as an internal name for a data structure, or leave it out. Show what the reader sees or uses, such as what a caller writes and gets back, rather than an internal form such as an encoded value. Give the reason the reader cares about, rather than the test or measurement that revealed it. Before publishing, reread the text as that reader and rewrite what they could not follow.
+
 Write plain, simple English that readers at any level of English can follow, including non-native readers. Prefer short sentences, common words, and one idea per sentence over sophisticated phrasing, even when the result feels boring.
 
 Do not hard-wrap prose paragraphs in Markdown.
-
-Do not use a term coined in the code, such as an internal name for a data structure, unless the text defines it, because a reader without the code does not know it.
 
 Name the relation between clauses in words, such as `because`, `so`, `but`, or `which means`, rather than leaving it to a dash, a semicolon, a colon, or a comma the reader could misread. Keep punctuation for structure, such as a colon before a list.
 
