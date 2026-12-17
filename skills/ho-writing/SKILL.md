@@ -1,7 +1,7 @@
 ---
 name: ho-writing
 description: >-
-  Write prose in the user's style. Use when writing or editing prose that lives outside the conversation, such as documents, code comments, commit messages, PR descriptions, issue comments, and agent instructions, or when the user invokes "ho-writing".
+  Write prose in the user's style. Use when writing or editing prose that lives outside the conversation, such as documents, code comments, commit messages, PR descriptions, issues, issue comments, and agent instructions, or when the user invokes "ho-writing".
 ---
 
 # Writing
@@ -25,6 +25,14 @@ Text that accompanies work in progress, such as a PR description, an issue plan,
 When a sentence you wrote is flagged during revision, first decide what the reader needs from it at that point in the section, then rewrite it for that purpose. Patching only the flagged words keeps a sentence that may not be doing its job.
 
 When the user asks to fix the English in text they wrote, fix only errors such as grammar, word choice, and tense, and keep their wording and sentence structure, because the text is in their voice. This holds however the request is phrased, such as "fix English issues" or "fix English bugs". If a sentence still reads unclearly, suggest a rewrite instead of applying it.
+
+## Agent Marker
+
+When you create a PR or issue, add this line to its body. Put it first in an issue body, keep it on every later edit, and leave removing it to the user after review.
+
+```markdown
+_Drafted by an AI agent._
+```
 
 ## Code Comments
 

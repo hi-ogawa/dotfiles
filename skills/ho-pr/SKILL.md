@@ -6,10 +6,10 @@ description: >-
 
 # Pull Request
 
-Create the PR as a draft.
+Create the PR as a draft, and write its description following `ho-writing`.
 
 - Put related links first as bullets, e.g. `- closes <url>`, `- follow-up to <url>`, `- part of <url>`, `- stacked on <url>`, `- review artifact <url>`.
-- Put a `WIP 🤖` line right after the link bullets, which marks the PR as agent-written and not yet reviewed by the user. Keep it on every later edit, and leave removing it to the user.
+- Put the agent marker line right after the link bullets.
 - Title follows the repo's commit convention.
 - GitHub's stacked PRs only support a linear stack, and it refuses to retarget a PR inside one. When a PR depends on another in a way that would not form a linear stack, base it on `main`, link the dependency as `- depends on <url>`, and tell the user.
 
@@ -24,7 +24,7 @@ The goal is a description a reviewer can skim for the most information per line.
 - Organize the description into `###` sections. `### Why` and `### What` are the minimal starting point, and the rest is a case-by-case call on what helps a reader of this PR, such as a `### Notes` for what explains or qualifies the change, or sections that split a large change by area.
 - Show the change with a minimal snippet, table, list, or diagram when it says more than prose would.
 - Leave out routine validation, such as lint, tests, or CI passing, which the checks already show and which says nothing about the change.
-- Prefer behavior a user or reviewer sees over internals such as function names, file paths, or types, because the diff already shows them, and they change with every round of review, so the description would keep going stale. Time updates following the Revision section in `ho-writing`.
+- Prefer behavior a user or reviewer sees over internals such as function names, file paths, or types, because the diff already shows them, and they change with every round of review, so the description would keep going stale. Time updates following the Revision section.
 
 ## Screenshots
 
