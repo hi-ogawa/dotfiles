@@ -56,7 +56,7 @@ Keep the page in one self-contained `.html` file. External scripts and styles fr
 
 ### Sharing
 
-When the user asks to share an HTML page, create an unlisted gist and send the user its URL on the artifacts site, which serves gist files as real pages. The URL needs the gist owner's login, because agents may post as either `hi-ogawa` or `hi-ogawa-agent`.
+When the user asks to share an HTML page, create an unlisted gist and send the user its URL on the artifacts site, which serves gist files as real pages. The URL includes the gist owner's login.
 
 ```bash
 gh gist create app.html --desc "App description"
@@ -67,7 +67,7 @@ gh api user --jq .login
 https://artifacts.hiro18181.workers.dev/_gist/<user>/<gist-id>/<filename>
 ```
 
-The site serves only gists from the users in its `ALLOWED_USERS` list, which are `hi-ogawa` and `hi-ogawa-agent`. It caches each response for 5 minutes, so after updating a gist, send the revision URL `/_gist/<user>/<gist-id>/<rev>/<filename>` when the user needs the new version right away.
+The site serves only gists from `hi-ogawa` and `hi-ogawa-agent`. It caches each response for 5 minutes, so after updating a gist, send the revision URL `/_gist/<user>/<gist-id>/<rev>/<filename>` when the user needs the new version right away.
 
 When the user asks to share Markdown notes with SVG figures, publish the topic's notes and figures as one gist and send the user the gist URL, because gist renders the Markdown itself. Gist breaks relative image links and has no directories, so as a temporary workaround, create the gist first, then update its copies of the notes so each image link points to `https://gist.githubusercontent.com/<user>/<gist-id>/raw/img-<n>-<basename>`. Keep the local notes' relative links unchanged. Gist lists files by name, so upload the notes as `<n>-<name>.md` and the images as `img-<n>-<basename>`, each numbered in reading order from 0 with the primary note first. Name each note for what it covers, such as the topic for the primary note. This makes the gist open on the primary note and keeps both groups in order.
 
