@@ -28,13 +28,11 @@ When the user asks to fix the English in text they wrote, fix only errors such a
 
 ## Agent Marker
 
-When you create a PR or issue, add this line to its body, so readers know an agent wrote it. The italics set it apart from the prose.
+When you create a PR or issue, add this line to its body. Put it first in an issue body, keep it on every later edit, and leave removing it to the user after review.
 
 ```markdown
 _Drafted by an AI agent._
 ```
-
-Put it first in an issue body. Keep it on every later edit, and leave removing it to the user after review. Add it only to a PR or issue body you create, not to comments, commit messages, code comments, or docs, and not to a body the user wrote.
 
 ## Code Comments
 
