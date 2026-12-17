@@ -28,10 +28,10 @@ When the user asks to fix the English in text they wrote, fix only errors such a
 
 ## Agent Marker
 
-When you create a PR or issue, add this line to its body as a plain line, so readers know an agent wrote it and the author has not reviewed it yet. "The author" is the account the PR or issue is opened from.
+When you create a PR or issue, add this line to its body as a plain line, so readers know an agent wrote it.
 
 ```text
-Drafted by an AI agent, not yet reviewed by the author.
+Drafted by an AI agent.
 ```
 
 Put it first in an issue body, and where `ho-pr` says in a PR description. Keep it on every later edit, and leave removing it to the user after review. Add it only to a PR or issue body you create, not to comments, commit messages, code comments, or docs, and not to a body the user wrote.
