@@ -34,7 +34,7 @@ When you create a PR or issue, add this line to its body, so readers know an age
 _Drafted by an AI agent._
 ```
 
-Put it first in an issue body, and where `ho-pr` says in a PR description. Keep it on every later edit, and leave removing it to the user after review. Add it only to a PR or issue body you create, not to comments, commit messages, code comments, or docs, and not to a body the user wrote.
+Put it first in an issue body. Keep it on every later edit, and leave removing it to the user after review. Add it only to a PR or issue body you create, not to comments, commit messages, code comments, or docs, and not to a body the user wrote.
 
 ## Code Comments
 
