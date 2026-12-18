@@ -36,7 +36,7 @@ Create commands:
 
 Install dependencies in a new worktree when the work needs them.
 
-A branch you create has no remote branch until its first push, so push it the first time with `git push -u <remote> <branch>`. This also replaces the base that a branch cut from a remote branch tracks until then. Name the remote, because a plain push picks the default remote, which can be the wrong one.
+A new branch exists only locally until its first push. Push it with `git push -u <remote> <branch>`. That creates the branch on the remote and makes the local branch track it, in place of anything it tracked before, such as the remote branch it was created from. Name the remote, because a plain push picks the default remote, which can be the wrong one.
 
 ## Starting another session
 
