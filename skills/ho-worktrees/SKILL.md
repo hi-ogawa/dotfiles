@@ -21,6 +21,8 @@ Choose a concise slug that reflects the work. Infer it from the broader issue or
 
 ## Starting or continuing work
 
+A local branch tracks the remote branch it stands for, so `git status` and `git pull` show the commits pushed to it from elsewhere. `main` already tracks its remote branch, and `gh pr checkout` sets tracking for a PR checkout. A branch you create gets it from its first push below.
+
 Get a worktree for the work before changing code:
 
 - **The work already has a worktree**, such as a PR you are asked to review or change: use the worktree that has its branch checked out, whatever its directory name. Bring it to the PR's latest head by running `gh pr checkout <N>` in it again, and add `--force` when the PR's branch was force-pushed and the local branch has no unpushed commits.
@@ -33,6 +35,8 @@ Create commands:
 - **Topic**: `git worktree add ../<repo>-<slug> -b <slug>`.
 
 Install dependencies in a new worktree when the work needs them.
+
+A new branch exists only locally until its first push. Push it with `git push -u <remote> <branch>`. That creates the branch on the remote and makes the local branch track it, in place of anything it tracked before, such as the remote branch it was created from. Name the remote, because a plain push picks the default remote, which can be the wrong one.
 
 ## Starting another session
 
