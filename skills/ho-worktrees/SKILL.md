@@ -33,6 +33,7 @@ Create commands:
 - **PR**: `git worktree add --detach ../<repo>-pr-<N>-<slug>`, then `gh pr checkout <N>` as a separate command run in that worktree. Never run `gh pr checkout` in the main worktree.
 - **Issue fix**: `git worktree add ../<repo>-issue-<N>-<slug> -b fix/issue-<N>`.
 - **Topic**: `git worktree add ../<repo>-<slug> -b <slug>`.
+- **Stacked on another branch**, such as a PR on top of another PR: `git worktree add ../<repo>-<slug> -b <slug> <base>`, from the local base branch as it is. If the base turns out to be behind its remote branch, merge the newer commits later, as with any update of the base.
 
 Install dependencies in a new worktree when the work needs them.
 
@@ -52,7 +53,7 @@ When starting another session for branch work, start it in the main worktree, no
 
 ## After a merge or close
 
-When a PR lands in `main`, fast-forward the main worktree if it is on `main` and clean. When a PR the session worked on is merged or closed, also remove its worktree and local branch if the worktree is clean, even when the session runs inside it. Merging or closing settles what the worktree was for, so this needs no confirmation.
+When a PR lands in `main`, fast-forward the main worktree if it is on `main` and clean. When a PR lands in another branch, such as the base of a stacked PR, fast-forward the worktree that has that branch checked out, if it is clean. When a PR the session worked on is merged or closed, also remove its worktree and local branch if the worktree is clean, even when the session runs inside it. Merging or closing settles what the worktree was for, so this needs no confirmation.
 
 ## Cleanup
 
