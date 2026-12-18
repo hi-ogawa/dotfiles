@@ -34,6 +34,8 @@ Create commands:
 
 Install dependencies in a new worktree when the work needs them.
 
+Push a new branch the first time with `git push -u <remote> <branch>`. Then the branch tracks its own remote branch, so `git status` and `git pull` show commits that other sessions push to it. Before that, a branch cut from a remote branch tracks that base instead. Name the remote, because a plain push picks the default remote, which can be the wrong one.
+
 ## Starting another session
 
 When starting another session for branch work, start it in the main worktree, not in a worktree that the tool creates for it, and have its brief load this skill before it changes anything. The session then creates or reuses its worktree by these conventions. A session started in a tool-created worktree treats that one as its existing worktree and never applies them.
