@@ -21,6 +21,8 @@ Choose a concise slug that reflects the work. Infer it from the broader issue or
 
 ## Starting or continuing work
 
+A local branch mirrors the remote branch it stands for. It tracks that branch, and it is at that branch's latest head before work builds on it. `main` gets this from the main worktree check, and a PR checkout from `gh pr checkout`. A branch you create gets it from the base step and the first push below.
+
 Get a worktree for the work before changing code:
 
 - **The work already has a worktree**, such as a PR you are asked to review or change: use the worktree that has its branch checked out, whatever its directory name. Bring it to the PR's latest head by running `gh pr checkout <N>` in it again, and add `--force` when the PR's branch was force-pushed and the local branch has no unpushed commits.
@@ -31,10 +33,11 @@ Create commands:
 - **PR**: `git worktree add --detach ../<repo>-pr-<N>-<slug>`, then `gh pr checkout <N>` as a separate command run in that worktree. Never run `gh pr checkout` in the main worktree.
 - **Issue fix**: `git worktree add ../<repo>-issue-<N>-<slug> -b fix/issue-<N>`.
 - **Topic**: `git worktree add ../<repo>-<slug> -b <slug>`.
+- **Stacked on another branch**, such as a PR on top of another PR: first bring the base branch to its latest head, then `git worktree add ../<repo>-<slug> -b <slug> <base>`. If a worktree has the base checked out, run `git pull --ff-only` in it. Otherwise run `git fetch <remote> <base>:<base>`, which only fast-forwards. If the worktree is dirty or the fast-forward fails, stop and report it, as in the main worktree check.
 
 Install dependencies in a new worktree when the work needs them.
 
-Push a new branch the first time with `git push -u <remote> <branch>`. Then the branch tracks its own remote branch, so `git status` and `git pull` show commits that other sessions push to it. Before that, a branch cut from a remote branch tracks that base instead. Name the remote, because a plain push picks the default remote, which can be the wrong one.
+A branch you create has no remote branch until its first push, so push it the first time with `git push -u <remote> <branch>`. Then `git status` and `git pull` show the commits pushed to it from elsewhere. Name the remote, because a plain push picks the default remote, which can be the wrong one.
 
 ## Starting another session
 
