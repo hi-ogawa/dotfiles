@@ -31,6 +31,7 @@ Create commands:
 - **PR**: `git worktree add --detach ../<repo>-pr-<N>-<slug>`, then `gh pr checkout <N>` as a separate command run in that worktree. Never run `gh pr checkout` in the main worktree.
 - **Issue fix**: `git worktree add ../<repo>-issue-<N>-<slug> -b fix/issue-<N>`.
 - **Topic**: `git worktree add ../<repo>-<slug> -b <slug>`.
+- **Stacked on another branch**, such as a PR on top of another PR: bring the base branch to its latest head, then `git worktree add ../<repo>-<slug> -b <slug> <base>`. If a worktree has the base checked out, run `git pull --ff-only` in it. Otherwise run `git fetch <remote> <base>:<base>`, which only fast-forwards. If that worktree is dirty or the fast-forward fails, stop and report it, as in the main worktree check.
 
 Install dependencies in a new worktree when the work needs them.
 
