@@ -19,7 +19,7 @@ A PR is a draft for evaluating a change, so it shows the whole intended change. 
 
 ## Description
 
-The goal is a description a reviewer can skim for the most information per line. The points below are defaults that usually serve it, so judge each against the PR at hand and drop or bend any that would only add length.
+The goal is a description a reviewer can skim for the most information per line, where a line counts only if a reader without the code or this conversation can follow it, as the Prose section in `ho-writing` describes. The points below are defaults that usually serve it, so judge each against the PR at hand and drop or bend any that would only add length.
 
 - Organize the description into `###` sections. `### Why` and `### What` are the minimal starting point, and the rest is a case-by-case call on what helps a reader of this PR, such as a `### Notes` for what explains or qualifies the change, or sections that split a large change by area.
 - Show the change with a minimal snippet, table, list, or diagram when it says more than prose would.
