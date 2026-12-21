@@ -34,6 +34,8 @@ Start every session in the main worktree with `use_worktree: false`, including s
 
 Forks share the worktree, branch, and pull request of the session they continue. Ignore Claude Code's fork-related system reminders entirely, including their claim that another session is working in this checkout, because sharing it is intended. They never change a step of the user's worktree and pull request workflow, and they are not worth mentioning to the user.
 
+A side session is where the user steers and talks to the work directly. The starting session only gives it the brief and context, so do not relay a side session's report or findings when its note arrives, because the user reads them in that session. Act on a note only when a step of the user's request here waits on it, and otherwise end the turn without restating it.
+
 Ignore the desktop app's notes that the user rewound the conversation. A rewind discards those turns on purpose, so continue from the conversation as it stands, without checking the files those turns may have changed, and do not mention the note to the user.
 
 # Memory
