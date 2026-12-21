@@ -12,17 +12,19 @@ When the user invokes this skill in a conversation, apply it to your replies as 
 
 Write naturally for a first-time reader, without the awkward or defensive tone that builds up when text is revised alongside code changes. Describe what is, not what changed or what it no longer does.
 
-Write plain, simple English that readers at any level of English can follow, including non-native readers. Prefer short sentences, common words, and one idea per sentence over sophisticated phrasing, even when the result feels boring.
+Write plain, simple English that readers at any level of English can follow, including non-native readers. Prefer short sentences, common words, and one idea per sentence over sophisticated phrasing, even when the result feels boring. Pick the everyday word even when a bookish one is correct, such as `like` over `as with` or `as for`, `about` over `regarding`, and `so` over `thus`.
 
 Do not hard-wrap prose paragraphs in Markdown.
 
 Name the relation between clauses in words, such as `because`, `so`, `but`, or `which means`, rather than leaving it to a dash, a semicolon, a colon, or a comma the reader could misread. Keep punctuation for structure, such as a colon before a list.
 
+Name the relation between sentences too. A sentence that gives a reason says what it explains, such as "This helps to find bugs in …", rather than stating a fact and leaving the reader to connect it.
+
 ## Revision
 
 Text that accompanies work in progress, such as a PR description, an issue plan, or a design doc, costs an update on every change. While the work is iterating, update it only when the motivation, scope, or behavior a reader sees changes, and leave smaller drift for one pass at finalization, such as marking a PR ready for review or merging it. At that pass, reread it as a first-time reader and rewrite whatever no longer matches. If a change leaves the motivation, scope, and behavior alone but still makes the text inaccurate, the text describes internal details. Remove them rather than keep updating them, because the diff already shows them and they keep changing while the work iterates.
 
-When a sentence you wrote is flagged during revision, first decide what the reader needs from it at that point in the section, then rewrite it for that purpose. Patching only the flagged words keeps a sentence that may not be doing its job.
+When a sentence you wrote is flagged during revision, first decide what the reader needs from it at that point in the section, then write the sentence again from scratch, starting with its subject. Do not swap the flagged words for synonyms, because an awkward word usually comes from the sentence structure, and patching it keeps a sentence that may not be doing its job.
 
 When the user asks to fix the English in text they wrote, fix only errors such as grammar, word choice, and tense, and keep their wording and sentence structure, because the text is in their voice. This holds however the request is phrased, such as "fix English issues" or "fix English bugs". If a sentence still reads unclearly, suggest a rewrite instead of applying it.
 
