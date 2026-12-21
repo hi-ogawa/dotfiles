@@ -26,6 +26,14 @@ When a sentence you wrote is flagged during revision, first decide what the read
 
 When the user asks to fix the English in text they wrote, fix only errors such as grammar, word choice, and tense, and keep their wording and sentence structure, because the text is in their voice. This holds however the request is phrased, such as "fix English issues" or "fix English bugs". If a sentence still reads unclearly, suggest a rewrite instead of applying it.
 
+## Review Pass
+
+When the user invokes "ho-writing review", give the latest draft to a fresh subagent, because a draft written inside the surrounding text keeps that text's phrasing. Give it this guide, the facts the text must convey, and the instructions below, but not the surrounding text, the earlier drafts, or your reasoning.
+
+> Reread the draft as a first-time reader. For each sentence, ask two questions. First, does it say how it relates to the sentence before it? Second, what does the phrase that opens or links the sentence literally mean in everyday English, and is that what the writer means? Rewrite each sentence that fails from scratch, and check the rewrite against the facts.
+
+Check the subagent's rewrite against the facts yourself before you present it.
+
 ## Agent Marker
 
 When you create a PR or issue, add this line to its body. Put it first in an issue body, keep it on every later edit, and leave removing it to the user after review.
