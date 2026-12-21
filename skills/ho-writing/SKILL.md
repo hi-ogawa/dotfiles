@@ -12,7 +12,7 @@ When the user invokes this skill in a conversation, apply it to your replies as 
 
 Write naturally for a first-time reader, without the awkward or defensive tone that builds up when text is revised alongside code changes. Describe what is, not what changed or what it no longer does.
 
-Write plain, simple English that readers at any level of English can follow, including non-native readers. Prefer short sentences, common words, and one idea per sentence over sophisticated phrasing, even when the result feels boring. Pick the everyday word even when a bookish one is correct, such as `like` over `as with` or `as for`, `about` over `regarding`, and `so` over `thus`.
+Write plain, simple English that readers at any level of English can follow, including non-native readers. Prefer short sentences, common words, and one idea per sentence over sophisticated phrasing, even when the result feels boring.
 
 Do not hard-wrap prose paragraphs in Markdown.
 
