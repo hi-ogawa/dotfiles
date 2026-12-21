@@ -16,7 +16,7 @@ Write plain, simple English that readers at any level of English can follow, inc
 
 Do not hard-wrap prose paragraphs in Markdown.
 
-Name the relation between clauses and between sentences in words, such as `because`, `so`, `but`, or `which means`, rather than leaving it to a dash, a semicolon, a colon, a comma, or a sentence break the reader could misread. Keep punctuation for structure, such as a colon before a list.
+Name the relation between clauses and between sentences in words, such as `because`, `so`, `but`, or `which means`, rather than leaving it to a dash, a semicolon, a colon, a comma, or a sentence break the reader could misread, because a writer who already knows the logic does not notice the gap. Keep punctuation for structure, such as a colon before a list.
 
 ## Revision
 
