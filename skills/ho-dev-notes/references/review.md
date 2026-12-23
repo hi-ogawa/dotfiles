@@ -24,7 +24,7 @@ When the note lists findings, such as bugs that surfaced along the way or result
 - **Introduced or pre-existing**: check the same code on the base, for example with `git show <base>:<path>`. For a stacked PR, the base is the parent PR's branch, not `main`.
 - **Confirmed or plausible**: confirmed means it was reproduced or traced end to end, and plausible means it was inferred from reading.
 - **Severity**:
-  - P0 harms people who did not opt in as soon as the change ships, such as a regression in existing behavior, data loss, or a false pass, where an assertion or validation reports success when it should fail. It blocks merge.
+  - P0 harms people who did not opt in as soon as the change ships, such as a regression in existing behavior, data loss, or a false pass, where something meant to catch a problem, such as a test assertion, an input validation, or a permission check, lets it through. It blocks merge.
   - P1 is a real bug in what the PR adds, or a claim the PR makes that is not true. It fails loudly and only affects people using the new behavior, so it should be fixed before merge, but a quick follow-up can be argued for.
   - P2 belongs in the PR or a quick follow-up.
   - P3 is a nit or a pre-existing issue.
