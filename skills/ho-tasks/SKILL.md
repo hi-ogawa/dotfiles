@@ -6,22 +6,13 @@ description: >-
 
 # Tasks
 
-The task list is a GitHub project with all of the user's tasks, work and personal, with or without a GitHub link. Edit it with [`ghp`](https://github.com/hi-ogawa/ghp), whose `--help` covers the commands. If `ghp status` shows no project, ask the user for its URL.
+The task list is a queue between GitHub and agent sessions, kept in a GitHub project. New issues and PRs come in without a status. Sorting one moves it to Ready or Backlog. The first Ready item is the next to start. The list also holds tasks with no GitHub link, and personal ones.
 
-## Design
+Edit it with [`ghp`](https://github.com/hi-ogawa/ghp), whose `--help` covers the commands. If `ghp status` shows no project, ask the user for its URL.
 
-The user makes the choices, and agents do the bookkeeping.
+In review means someone else acts next, which includes waiting for a reply on an issue.
 
-- **Choices:** whether a task is for now (Ready) or not (Backlog), what order tasks come in, and when one starts. Agents suggest these, and record what the user says.
-- **Bookkeeping:** bringing in new items from GitHub, moving a started task to In progress, and moving a finished one to Done.
-
-A new item has no status, which tells the user that it still needs a choice. In review covers any task where someone else acts next, such as an issue waiting for its reporter.
-
-Items are listed in priority order, so the first Ready item is the next task.
-
-Bookkeeping happens only when the user invokes this skill, so the list can be behind GitHub in between.
-
-Each item has an area, Work or Personal, and the user has separate views for them. The work views also show items without an area, so leave it empty when it is unclear.
+Area is Work or Personal. Leave it empty when it is unclear, because the work views also show items without one.
 
 ## What's next
 
@@ -39,9 +30,9 @@ When the user asks what is next, or invokes this skill without a request, refres
 
    Other types, such as discussions and security advisories, cannot be project items, so mention them in the answer. Do not mark notifications as read.
 
-3. Answer with the new items, then the top Ready items, then one proposal with its reason. Propose the first Ready item unless something else is more urgent, such as a deadline or a person who is blocked. Consider both areas, because the user sees them in separate views. Mention what moved to Done in one line.
+3. Answer with the new items and a suggested status for each, then the top Ready items, then one proposal with its reason. Propose the first Ready item unless something else is more urgent, such as a deadline or a person who is blocked. Consider both areas, because the user sees them in separate views. Mention what moved to Done in one line.
 
-When the user drops a new item, delete it and mark its notification as read, because the next refresh would add it again.
+Sort new items only after the user answers, because the table views hide Backlog, so a wrong guess would go unnoticed. When the user drops one, delete it and mark its notification as read, because the next refresh would add it again.
 
 ```bash
 gh api -X PATCH notifications/threads/<notification-id>
