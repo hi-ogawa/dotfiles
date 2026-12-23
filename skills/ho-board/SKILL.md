@@ -29,10 +29,10 @@ Area is the label, Work or Personal. Leave it empty when unclear.
 
 ## Adding items
 
+New items have no status by default.
+
 Items can come from anywhere, such as the user, an agent, or a GitHub search. One handy source is unread GitHub notifications that involve the user:
 
 ```bash
 gh api --paginate 'notifications?participating=true' --jq '.[] | [.id, .reason, .subject.type, .subject.title, (.subject.url // "" | sub("api.github.com/repos/"; "github.com/") | sub("/pulls/"; "/pull/"))] | @tsv'
 ```
-
-An item that an agent finds this way starts without a status, so the user can sort it.
