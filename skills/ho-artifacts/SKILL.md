@@ -34,7 +34,7 @@ The one constraint is accuracy. Inspect the material in full first, such as the 
 
 ### Pickable pages
 
-When a page shows candidates for the user to choose from, make them pickable. The user picks and adds notes on each candidate, with your recommendation preselected, and one button copies the picks as text to paste back into the session. "Not pickable" turns it off.
+When a page shows candidates for the user to choose from, make them pickable. The user picks and adds notes on each candidate, with your recommendation preselected, and one button copies the picks as text to paste back into the session, with no preview of the copied text. Leave it out when the user asks for not pickable.
 
 ## Iteration
 
