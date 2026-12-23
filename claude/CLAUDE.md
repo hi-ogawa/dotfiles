@@ -45,3 +45,7 @@ Do not save corrections, conventions, or preferences to auto-memory, because onl
 # Scratch files
 
 Keep scratch files outside the repository, for example in a temporary directory. Do not put them under `.claude/`, and do not add rules to `.git/info/exclude` or any ignore file to hide them, because the user then loses track of them. The exception is a `.claude/launch.json` that the Browser pane needs, which you delete when the task is done. `.claude/worktrees/` may still hold app worktrees from earlier sessions, which the app manages. Leave them alone, neither using nor removing them.
+
+# Links to files outside the working tree
+
+In the Claude desktop app, before linking or opening a file outside the session's folders, grant its folder with `request_directory`, so the link and the file pane can open it. Grant the narrowest folder that holds the files, such as the notes base directory or a review clone, never the home folder.
