@@ -32,6 +32,10 @@ Beyond that, organize the content however you judge most effective for the reque
 
 The one constraint is accuracy. Inspect the material in full first, such as the complete diff and enough surrounding code to explain behavior, and treat earlier explorations as context rather than a specification. Verify every claim and drawn structure against the actual code, and keep illustrative values distinguishable from measured ones.
 
+### Pickable pages
+
+When a page shows candidates for the user to choose from, make them pickable. The user picks and adds notes on each candidate, with your recommendation preselected, and one button copies the picks as text to paste back into the session, with no preview of the copied text. Leave it out when the user asks for not pickable.
+
 ## Iteration
 
 The user reviews the draft and steers from there. `references/` holds material to bring in at that point, when the user asks for it or the feedback calls for it:
