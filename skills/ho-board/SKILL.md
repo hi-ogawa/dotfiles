@@ -1,12 +1,12 @@
 ---
-name: ho-tasks
+name: ho-board
 description: >-
-  Conventions for the user's todo list, a GitHub project shared with agents. Use only when the user explicitly invokes "ho-tasks".
+  Conventions for the board, the user's todo list in a GitHub project shared with agents. Use only when the user explicitly mentions "ho-board" or "ho board", such as to put something on it or check it.
 ---
 
-# Tasks
+# Board
 
-The user's todo list is a GitHub project. An item is an issue, a PR, or plain text.
+The board is the user's todo list, kept in a GitHub project. An item is an issue, a PR, or plain text.
 
 Use [`ghp`](https://github.com/hi-ogawa/ghp) to read and edit it. `ghp status` shows the configured project, and `ghp --help` lists the commands.
 
