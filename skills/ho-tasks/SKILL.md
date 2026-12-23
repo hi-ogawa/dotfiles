@@ -6,50 +6,31 @@ description: >-
 
 # Tasks
 
-The task list is a GitHub project that holds any task, work or personal, with or without a GitHub link. The user edits it on GitHub, and agents edit it with [`ghp`](https://github.com/hi-ogawa/ghp).
+The task list is a GitHub project that holds any task, work or personal, with or without a GitHub link. The user edits it on GitHub, and agents edit it with [`ghp`](https://github.com/hi-ogawa/ghp), whose `--help` covers the commands. If `ghp status` shows no project, ask the user for its URL.
 
-Change the list only for what the user asked in this invocation. Do not keep it updated on your own later in the session.
+## Rules
 
-`ghp status` shows which project is configured. If none is, ask the user for the project URL and run `ghp setup <url>`.
+- **Change the list only for what the user asked in this invocation.** Do not keep it updated on your own later in the session.
+- **Status records a decision, and the user makes it.** Add an item without a status, unless the user gave one, so that it shows as new until they decide.
 
-## Shape
+  | Status | Meaning |
+  | --- | --- |
+  | No status | New, not decided yet |
+  | Backlog | Decided: not now |
+  | Ready | Decided: soon |
+  | In progress | Being worked on, by the user or a session |
+  | In review | Someone else acts next, such as a reviewer or an issue's reporter |
+  | Done | Finished |
 
-Status says where a task is:
-
-| Status | Meaning |
-| --- | --- |
-| No status | New. The user has not decided about it yet. |
-| Backlog | Decided: not now |
-| Ready | Decided: soon |
-| In progress | Being worked on, by the user or a session |
-| In review | Someone else acts next, such as a reviewer or an issue's reporter |
-| Done | Finished |
-
-The order of the items is the priority, so the first Ready item is next. The order belongs to the whole project, not to one status. `ghp ls` prints items in that order.
-
-Area is Work or Personal. Set it on every item you add. When it is unclear, leave it empty, because the work views also show items without an area.
-
-## Add
-
-Add an issue or PR by its URL. Add anything else as a short title that starts with a verb, and put links and details in the body.
-
-```bash
-ghp add https://github.com/owner/repo/issues/123 --field area=work
-ghp add "Book flights" --body "Details" --field area=personal
-```
-
-Leave the status empty unless the user gave one. Adding a URL that is already in the project keeps the existing item, so it is safe to repeat.
+- **The order of the items is the priority.** The first Ready item is next. The order belongs to the whole project, not to one status.
+- **Every item has an area, Work or Personal.** When it is unclear, leave it empty, because the work views also show items without an area.
+- **An item without a link has a title that starts with a verb,** so the list says what to do. Details go in the body.
 
 ## What's next
 
 When the user asks what is next, or invokes this skill without a request, refresh the list and propose one task.
 
-1. Move finished work to Done. `is:closed` matches closed issues and both closed and merged PRs.
-
-   ```bash
-   ghp ls -q "is:closed -status:Done"
-   ghp mv <id> done
-   ```
+1. Move finished work to Done. The filter `is:closed -status:Done` finds it, and it matches merged PRs too.
 
 2. Add the issues and PRs from unread notifications that involve the user.
 
@@ -57,30 +38,15 @@ When the user asks what is next, or invokes this skill without a request, refres
    gh api --paginate 'notifications?participating=true' --jq '.[] | [.id, .reason, .subject.type, .subject.title, (.subject.url // "" | sub("api.github.com/repos/"; "github.com/") | sub("/pulls/"; "/pull/"))] | @tsv'
    ```
 
-   Add each URL without a field, then read the item with the ID that `ghp add` prints:
+   Adding a URL that is already in the project returns the existing item. Add without an area, and set the area only when the item turns out to be new, so the user's own choices stay. If the item is already Done, mention it in the answer, because something new happened on it.
 
-   ```bash
-   ghp add <url>
-   ghp show <id>
-   ```
+   Other types, such as discussions and security advisories, cannot be project items, so mention them in the answer. Do not mark notifications as read.
 
-   An item with no status and no area is new, so set its area with `ghp edit <id> --field area=work`. Leave any other item as it is. If it is already Done, mention it in the answer, because something new happened on it.
+3. Answer with the new items, then the top Ready items, then one proposal with its reason. The user's order decides, so propose something else only for a concrete reason, such as a deadline or a person who is blocked. Consider both areas, because GitHub shows them in separate views. Mention what moved to Done in one line.
 
-   Other types, such as discussions and security advisories, cannot be project items. Mention them in the answer instead. Do not mark notifications as read.
-
-3. Read what is open.
-
-   ```bash
-   ghp ls -q "no:status"
-   ghp ls -q "status:Ready,\"In progress\",\"In review\""
-   ```
-
-4. Answer with the new items, then the top Ready items, then one proposal with its reason. The user's order decides, so propose something else only for a concrete reason, such as a deadline or a person who is blocked. Consider both areas, because GitHub shows them in separate views. Mention what moved to Done in one line.
-
-Then the user decides. Move new items to Backlog or Ready as they say. When they drop a new item, delete it and mark its notification as read, because the next refresh would add it again:
+When the user drops a new item, delete it and mark its notification as read, because the next refresh would add it again.
 
 ```bash
-ghp delete <id>
 gh api -X PATCH notifications/threads/<notification-id>
 ```
 
@@ -93,13 +59,3 @@ Start a task only when the user picks it.
 3. Move the item to In progress.
 
 When this harness cannot start sessions, do the task in this session.
-
-## Update
-
-Move, reorder, or edit items when the user asks. Find the item by its link or title in `ghp ls`, and ask when more than one matches.
-
-```bash
-ghp mv <id> "in review"
-ghp reorder <id> --top
-ghp reorder <id> --after <other-id>
-```
