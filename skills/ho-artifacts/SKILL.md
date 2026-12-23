@@ -34,9 +34,7 @@ The one constraint is accuracy. Inspect the material in full first, such as the 
 
 ### Pickable pages
 
-A pickable page lets the user pick among the candidates it shows and send the picks back to the session. Make each candidate itself pickable, with its pick and note where the candidate is shown, so the user chooses while looking at it. Preselect your recommended pick for each decision, so the user changes only what they disagree with. Then let a button copy the picks, with any notes, as text that the user pastes into the session in whatever harness it runs. Don't show a preview of the copied text. The layout, and what the copied text holds, are the page's own design.
-
-Make a page pickable when it lays out candidates, options, or approaches for the user to choose from, such as mockups of candidate UI shapes, or leaves other decisions open. The user can also ask for it on any page with "pickable", or turn it off with "not pickable".
+When a page shows candidates for the user to choose from, make them pickable. The user picks and adds notes on each candidate, with your recommendation preselected, and one button copies the picks as text to paste back into the session. "Not pickable" turns it off.
 
 ## Iteration
 
