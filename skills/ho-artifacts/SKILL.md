@@ -18,7 +18,7 @@ Pick the lightest medium that carries the material, because a richer medium that
 
 1. **Markdown alone** when text, tables, and code blocks are enough. That is a plain `ho-dev-notes` note, not an artifact.
 2. **Markdown with SVG figures** when the explanation needs pictures but each picture can be static. Narrative explanations usually belong here: short steps in Markdown, each paired with a figure that shows exactly that step's point.
-3. **HTML** only when the material needs what a page alone gives: motion or manipulation that is itself the point, a layout Markdown cannot express such as a UI mockup or a dense side-by-side comparison, or computation from inputs or data. A page also suits open questions for the user, because it can show each question's options with a recommended default and turn the user's picks into text to paste back into the session.
+3. **HTML** only when the material needs what a page alone gives: motion or manipulation that is itself the point, a layout Markdown cannot express such as a UI mockup or a dense side-by-side comparison, or computation from inputs or data.
 
 A Markdown note can link to a small HTML page for the one part that needs it. Do not add interaction as a stand-in for an explanation, or prose as a stand-in for a picture. When the request leaves the medium open, pick one and name it in your reply so the user can redirect before the details matter.
 
@@ -31,6 +31,10 @@ Optimize for iteration speed over styling. Skip theming, dark mode, and visual p
 Beyond that, organize the content however you judge most effective for the request and the material. Choose the structure, visuals, and interaction from your own instinct, and write the first draft without reaching for a template or the references.
 
 The one constraint is accuracy. Inspect the material in full first, such as the complete diff and enough surrounding code to explain behavior, and treat earlier explorations as context rather than a specification. Verify every claim and drawn structure against the actual code, and keep illustrative values distinguishable from measured ones.
+
+### Collecting the user's decisions
+
+When an exploration leaves decisions open for the user, an HTML page can ask them and carry the answers back. Show each question's options with your recommended pick already selected, so the user changes only what they disagree with. Then let a button copy the picks as text, which the user pastes into the session in whatever harness it runs. The layout, and what the copied text holds, are the page's own design.
 
 ## Iteration
 
