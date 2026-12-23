@@ -6,25 +6,22 @@ description: >-
 
 # Tasks
 
-The task list is a GitHub project that holds any task, work or personal, with or without a GitHub link. The user edits it on GitHub, and agents edit it with [`ghp`](https://github.com/hi-ogawa/ghp), whose `--help` covers the commands. If `ghp status` shows no project, ask the user for its URL.
+The task list is a GitHub project with all of the user's tasks, work and personal, with or without a GitHub link. Edit it with [`ghp`](https://github.com/hi-ogawa/ghp), whose `--help` covers the commands. If `ghp status` shows no project, ask the user for its URL.
 
-## Rules
+## Design
 
-- **Change the list only for what the user asked in this invocation.** Do not keep it updated on your own later in the session.
-- **Status records a decision, and the user makes it.** Add an item without a status, unless the user gave one, so that it shows as new until they decide.
+The user makes the choices, and agents do the bookkeeping.
 
-  | Status | Meaning |
-  | --- | --- |
-  | No status | New, not decided yet |
-  | Backlog | Decided: not now |
-  | Ready | Decided: soon |
-  | In progress | Being worked on, by the user or a session |
-  | In review | Someone else acts next, such as a reviewer or an issue's reporter |
-  | Done | Finished |
+- **Choices:** whether a task is for now (Ready) or not (Backlog), what order tasks come in, and when one starts. Agents suggest these, and record what the user says.
+- **Bookkeeping:** bringing in new items from GitHub, moving a started task to In progress, and moving a finished one to Done.
 
-- **The order of the items is the priority.** The first Ready item is next. The order belongs to the whole project, not to one status.
-- **Every item has an area, Work or Personal.** When it is unclear, leave it empty, because the work views also show items without an area.
-- **An item without a link has a title that starts with a verb,** so the list says what to do. Details go in the body.
+A new item has no status, which tells the user that it still needs a choice. In review covers any task where someone else acts next, such as an issue waiting for its reporter.
+
+Items are listed in priority order, so the first Ready item is the next task.
+
+Bookkeeping happens only when the user invokes this skill, so the list can be behind GitHub in between.
+
+Each item has an area, Work or Personal, and the user has separate views for them. The work views also show items without an area, so leave it empty when it is unclear.
 
 ## What's next
 
@@ -42,7 +39,7 @@ When the user asks what is next, or invokes this skill without a request, refres
 
    Other types, such as discussions and security advisories, cannot be project items, so mention them in the answer. Do not mark notifications as read.
 
-3. Answer with the new items, then the top Ready items, then one proposal with its reason. The user's order decides, so propose something else only for a concrete reason, such as a deadline or a person who is blocked. Consider both areas, because GitHub shows them in separate views. Mention what moved to Done in one line.
+3. Answer with the new items, then the top Ready items, then one proposal with its reason. Propose the first Ready item unless something else is more urgent, such as a deadline or a person who is blocked. Consider both areas, because the user sees them in separate views. Mention what moved to Done in one line.
 
 When the user drops a new item, delete it and mark its notification as read, because the next refresh would add it again.
 
@@ -52,7 +49,7 @@ gh api -X PATCH notifications/threads/<notification-id>
 
 ## Start
 
-Start a task only when the user picks it.
+When the user picks a task:
 
 1. Look for a session that already works on it, by its link or title, in the session list and in any `ho-orchestrate` status file. Continue that session if there is one.
 2. Otherwise start a session in the local clone of the task's repository, and ask before cloning a missing one. Give it the link, or the title and body when there is no link, and what the user said about the task. The brief follows `ho-orchestrate`.
