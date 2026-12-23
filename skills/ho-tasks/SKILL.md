@@ -29,10 +29,10 @@ Area is the label, Work or Personal. Leave it empty when unclear.
 
 ## Prefill
 
-New items come from unread GitHub notifications that involve the user:
+Items can come from anywhere, such as the user, an agent, or a GitHub search. One handy source is unread GitHub notifications that involve the user:
 
 ```bash
 gh api --paginate 'notifications?participating=true' --jq '.[] | [.id, .reason, .subject.type, .subject.title, (.subject.url // "" | sub("api.github.com/repos/"; "github.com/") | sub("/pulls/"; "/pull/"))] | @tsv'
 ```
 
-Add the issues and PRs without a status, and leave items that are already in the project as they are. When the user does not want one, delete it and mark its notification as read, so the next prefill does not add it again.
+An item that an agent finds this way starts without a status, so the user can sort it.
