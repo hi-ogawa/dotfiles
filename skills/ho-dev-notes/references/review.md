@@ -17,4 +17,14 @@ Write `REVIEW.md` in a `review-<slug>/` topic directory covering:
 
 When the shape spans more than a few steps, draw it as a companion figure following `ho-artifacts`.
 
+## Findings
+
+When the note lists findings, such as bugs that surfaced along the way or results from review subagents, label each one with three things. Settle them while writing the finding, because a label added afterwards rests on claims nobody checked.
+
+- **Introduced or pre-existing**: check the same code on the base, for example with `git show <base>:<path>`. For a stacked PR, the base is the parent PR's branch, not `main`.
+- **Confirmed or plausible**: confirmed means it was reproduced or traced end to end, and plausible means it was inferred from reading.
+- **Severity**: P0 blocks merge because it gives wrong results or breaks callers, P1 should be fixed before merge, P2 belongs in the PR or a quick follow-up, and P3 is a nit or a pre-existing issue.
+
+Order findings by severity, and say so when nothing is P0 or P1. When findings come from subagents, give them this format in the brief, and recheck the introduced-or-pre-existing call yourself before writing it down.
+
 Reply in chat with the note path and a short summary of why, what changes, and where to look.
