@@ -6,7 +6,7 @@ description: >-
 
 # Board
 
-The board is the user's todo list, kept in a GitHub project. An item is an issue, a PR, or plain text.
+The board is the user's todo list, kept in a GitHub project. An item is an issue, a PR, or a draft issue, which lives only in the project and has a title and a Markdown body.
 
 Use [`ghp`](https://github.com/hi-ogawa/ghp) to read and edit it. `ghp status` shows the configured project, and `ghp --help` lists the commands.
 
