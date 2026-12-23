@@ -34,7 +34,7 @@ The one constraint is accuracy. Inspect the material in full first, such as the 
 
 ### Answer sheet
 
-An answer sheet is the part of a page where the user records their choices and sends them back to the session. Preselect your recommended pick for each decision, so the user changes only what they disagree with. Then let a button copy the picks, with any notes, as text that the user pastes into the session in whatever harness it runs. The layout, and what the copied text holds, are the page's own design.
+An answer sheet is the part of a page where the user records their choices and sends them back to the session. Preselect your recommended pick for each decision, so the user changes only what they disagree with. Then let a button copy the picks, with any notes, as text that the user pastes into the session in whatever harness it runs. Put each pick where its candidate is shown, so the user chooses while looking at it, not in a separate form. Don't show a preview of the copied text. The layout, and what the copied text holds, are the page's own design.
 
 Add an answer sheet when the page lays out candidates, options, or approaches for the user to choose from, such as mockups of candidate UI shapes, or leaves other decisions open. The user can also ask for one on any page with "with an answer sheet", or leave it out with "no answer sheet".
 
