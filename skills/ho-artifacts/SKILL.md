@@ -32,9 +32,9 @@ Beyond that, organize the content however you judge most effective for the reque
 
 The one constraint is accuracy. Inspect the material in full first, such as the complete diff and enough surrounding code to explain behavior, and treat earlier explorations as context rather than a specification. Verify every claim and drawn structure against the actual code, and keep illustrative values distinguishable from measured ones.
 
-### Collecting the user's decisions
+### Choosing among candidates
 
-When an exploration leaves decisions open for the user, an HTML page can ask them and carry the answers back. Show each question's options with your recommended pick already selected, so the user changes only what they disagree with. Then let a button copy the picks as text, which the user pastes into the session in whatever harness it runs. The layout, and what the copied text holds, are the page's own design.
+When a page lays out candidates, options, or approaches for the user to choose from, such as mockups of candidate UI shapes, or leaves other decisions open, build in a way to send the choice back. Preselect your recommended pick for each decision, so the user changes only what they disagree with. Then let a button copy the picks, with any notes, as text that the user pastes into the session in whatever harness it runs. The layout, and what the copied text holds, are the page's own design.
 
 ## Iteration
 
