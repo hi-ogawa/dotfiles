@@ -27,7 +27,7 @@ The order within a bucket is the priority.
 
 Area is the label, Work or Personal. Leave it empty when unclear.
 
-## Prefill
+## Adding items
 
 Items can come from anywhere, such as the user, an agent, or a GitHub search. One handy source is unread GitHub notifications that involve the user:
 
