@@ -24,9 +24,9 @@ When the note lists findings, such as bugs that surfaced along the way or result
 - **Introduced or pre-existing**: check the same code on the base, for example with `git show <base>:<path>`. For a stacked PR, the base is the parent PR's branch, not `main`.
 - **Confirmed or plausible**: confirmed means it was reproduced or traced end to end, and plausible means it was inferred from reading.
 - **Severity**:
-  - P0 is a regression: something that worked before the change breaks, or quietly stops doing its job. It blocks merge.
-  - P1 is a bug in what the change adds, or a claim the PR makes that is not true. It should be fixed before merge, but a quick follow-up can be argued for, because only people using the new behavior hit it.
-  - P2 belongs in the PR or a quick follow-up.
+  - P0 blocks merge. It breaks common use or silently gives wrong results, for example a regression, data loss, or a security hole.
+  - P1 should be fixed before merge. It is a real bug with a narrower reach, such as an edge case or a claim the PR makes that is not true.
+  - P2 is worth fixing, in the PR or a quick follow-up.
   - P3 is a nit or a pre-existing issue.
 
 Order findings by severity, and say so when nothing is P0 or P1. When findings come from subagents, give them this format in the brief, and recheck the introduced-or-pre-existing call yourself before writing it down.
