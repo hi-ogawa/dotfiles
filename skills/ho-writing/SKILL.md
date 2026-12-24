@@ -10,29 +10,29 @@ Text that lives outside the conversation is read later by people and agents who 
 
 ## Style
 
-Write naturally for a first-time reader, without the awkward or defensive tone that builds up when text is revised alongside code changes. Describe what is, not what changed or what it no longer does.
+Readers meet this text cold, often in their second language, so each point below serves a first-time reader.
 
-Write plain, simple English that readers at any level of English can follow, including non-native readers. Prefer short sentences, common words, and one idea per sentence over sophisticated phrasing, even when the result feels boring.
-
-Do not hard-wrap prose paragraphs in Markdown.
-
-Name the relation between clauses in words, such as `because`, `so`, `but`, or `which means`, rather than leaving it to a dash, a semicolon, a colon, or a comma the reader could misread. Keep punctuation for structure, such as a colon before a list.
+- **First-time reader**: write naturally, without the awkward or defensive tone that builds up when text is revised alongside code changes. Describe what is, not what changed or what it no longer does.
+- **Plain English**: write so readers at any level of English can follow, including non-native readers. Prefer short sentences, common words, and one idea per sentence over sophisticated phrasing, even when the result feels boring.
+- **Relations in words**: name the relation between clauses with words such as `because`, `so`, `but`, or `which means`, rather than leaving it to a dash, a semicolon, a colon, or a comma the reader could misread. Keep punctuation for structure, such as a colon before a list.
+- **Lists for independent points**: when a section holds points that could be read in any order, write them as a list, each led by a bold label that names its idea, so a reader can skim the labels and find the item they need. Lead into the list with a sentence or two that says what it holds and how the items relate, because a bare list leaves the reader to rebuild the story. If no label fits, the item does not have one idea yet. Keep prose where points build on each other, and keep each item's reason inside it.
+- **No hard wraps**: do not hard-wrap prose paragraphs in Markdown.
 
 ## Editing
 
-Text that accompanies work in progress, such as a PR description, an issue plan, or a design doc, costs an update on every change. While the work is iterating, update it only when the motivation, scope, or behavior a reader sees changes, and leave smaller drift for one pass at finalization, such as marking a PR ready for review or merging it. At that pass, reread it as a first-time reader and rewrite whatever no longer matches. If a change leaves the motivation, scope, and behavior alone but still makes the text inaccurate, the text describes internal details. Remove them rather than keep updating them, because the diff already shows them and they keep changing while the work iterates.
+How much to rewrite depends on whose text it is and why it changes: your own text while the work moves, a sentence of yours that was flagged, or the user's own text.
 
-When a sentence you wrote is flagged during revision, first decide what the reader needs from it at that point in the section, then rewrite it for that purpose. Patching only the flagged words keeps a sentence that may not be doing its job.
+- **Text for work in progress**: a PR description, an issue plan, or a design doc costs an update on every change. While the work is iterating, update it only when the motivation, scope, or behavior a reader sees changes, and leave smaller drift for one first-time-reader pass at finalization, such as marking a PR ready for review or merging it. If a change makes the text inaccurate without touching those three, the text describes internal details, so remove them, because the diff already shows them and they keep changing.
+- **A flagged sentence**: when a sentence you wrote is flagged, first decide what the reader needs from it at that point in the section, then rewrite it for that purpose. Patching only the flagged words keeps a sentence that may not be doing its job.
+- **The user's English**: when the user asks to fix the English in text they wrote, however the request is phrased, such as "fix English issues" or "fix English bugs", fix only errors such as grammar, word choice, and tense. Keep their wording and sentence structure, because the text is in their voice. If a sentence still reads unclearly, suggest a rewrite instead of applying it.
 
-When the user asks to fix the English in text they wrote, fix only errors such as grammar, word choice, and tense, and keep their wording and sentence structure, because the text is in their voice. This holds however the request is phrased, such as "fix English issues" or "fix English bugs". If a sentence still reads unclearly, suggest a rewrite instead of applying it.
+## Step Back Mode
 
-### Review Pass
+A text revised round by round tends to keep its first shape, such as its order, its sections, and the names of its concepts, even after a correction shows that shape no longer fits. Each patch then adds seams and repetition around it. The user invokes "ho-writing step back" to get the text written again without that history. So give a fresh subagent this guide, the facts the text must convey, who reads it, and the instructions below. Leave out the current text, the earlier drafts, and your reasoning, because a writer who sees them keeps their phrasing.
 
-When the user invokes "ho-writing review", give the latest draft to a fresh subagent, because a draft written inside the surrounding text keeps that text's phrasing. Give it this guide, the facts the text must convey, and the instructions below, but not the surrounding text, the earlier drafts, or your reasoning.
+> Write this text whole for its reader. First decide its shape, then write it. Then reread it as a first-time reader, and for each sentence ask two questions. First, does it say how it relates to the sentence before it? Second, what does the phrase that opens or links the sentence literally mean in everyday English, and is that what the writer means? Rewrite each sentence that fails from scratch, and check the result against the facts.
 
-> Reread the draft as a first-time reader. For each sentence, ask two questions. First, does it say how it relates to the sentence before it? Second, what does the phrase that opens or links the sentence literally mean in everyday English, and is that what the writer means? Rewrite each sentence that fails from scratch, and check the rewrite against the facts.
-
-Check the subagent's rewrite against the facts yourself before you present it.
+Check the subagent's text against the facts yourself before you present it.
 
 ## Agent Marker
 
@@ -52,12 +52,16 @@ Comment only what the code cannot say, such as a non-obvious reason or a constra
 
 ### Docs
 
-Write each doc for the question its reader brings. An explanation answers how something works and why, so a reader can follow it without the code open, and it does not inventory components, function names, or file lists, which the code already shows and which churn with every refactor. A reference answers what exists and what each thing is for. A guide answers what to do, including what to run when a command rejects something.
+Write each doc for the question its reader brings.
+
+- **Explanation**: answers how something works and why, so a reader can follow it without the code open. It does not inventory components, function names, or file lists, which the code already shows and which churn with every refactor.
+- **Reference**: answers what exists and what each thing is for.
+- **Guide**: answers what to do, including what to run when a command rejects something.
 
 ### Agent Instructions
 
-Inform the reader rather than direct it. State the goal, what each concept means, how the pieces fit together, and why each constraint exists, so the reader can decide cases the writer did not foresee, which a bare rule cannot cover.
+An instruction's reader is an agent acting later, in cases its writer could not list, so the writing aims at understanding rather than coverage.
 
-Write an imperative only where understanding is not enough, such as a safety or permission boundary and its exceptions, a hard constraint, or a step the reader could not infer. State a default plainly, without hedges such as `unless explicitly requested`.
-
-When an agent gets something wrong, look for the fact it was missing before adding a rule. The fact prevents the whole kind of mistake, but a rule prevents only that one.
+- **Inform rather than direct**: state the goal, what each concept means, how the pieces fit together, and why each constraint exists, so the reader can decide cases the writer did not foresee, which a bare rule cannot cover.
+- **Imperatives**: write one only where understanding is not enough, such as a safety or permission boundary and its exceptions, a hard constraint, or a step the reader could not infer. State a default plainly, without hedges such as `unless explicitly requested`.
+- **After a mistake**: when an agent gets something wrong, look for the fact it was missing before adding a rule. The fact prevents the whole kind of mistake, but a rule prevents only that one.

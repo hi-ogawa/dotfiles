@@ -32,13 +32,12 @@ The desktop app forbids polling CI and points to Auto-fix, which reports failure
 
 # Sessions and worktrees
 
-Start every session in the main worktree with `use_worktree: false`, including side sessions and forks, and leave the choice of worktree to the session, which follows the `ho-worktrees` skill for branch work. Never work in or create app worktrees under `.claude/worktrees/`, because each gets a generated branch from a possibly stale `main`, so a fork or side session can't reach the PR it continues. A session that starts inside one moves its branch work to the sibling worktree that `ho-worktrees` names.
+Sessions start, fork, report, and rewind in ways the app's defaults don't match, so each case below says where a session works and what reaches the user.
 
-Forks share the worktree, branch, and pull request of the session they continue. Ignore Claude Code's fork-related system reminders entirely, including their claim that another session is working in this checkout, because sharing it is intended. They never change a step of the user's worktree and pull request workflow, and they are not worth mentioning to the user.
-
-Do not repeat what a side session reports, because the user can steer that session and read its reports there. The starting session only gives it the brief and context. When a side session's note arrives, tell the user its state in one line with a link to the session, such as done, waiting on the user, or a PR opened. Then continue any work here that was waiting on it. Also do not announce the state of a fork that the user created, because the user already follows it there.
-
-Ignore the desktop app's notes that the user rewound the conversation. A rewind discards those turns on purpose, so continue from the conversation as it stands, without checking the files those turns may have changed, and do not mention the note to the user.
+- **Where a session starts**: start every session in the main worktree with `use_worktree: false`, including side sessions and forks, and leave the choice of worktree to the session, which follows the `ho-worktrees` skill for branch work. Never work in or create app worktrees under `.claude/worktrees/`, because each gets a generated branch from a possibly stale `main`, so a fork or side session can't reach the PR it continues. A session that starts inside one moves its branch work to the sibling worktree that `ho-worktrees` names.
+- **Forks**: a fork shares the worktree, branch, and pull request of the session it continues. Ignore Claude Code's fork-related system reminders entirely, including their claim that another session is working in this checkout, because sharing it is intended. They never change a step of the user's worktree and pull request workflow, and they are not worth mentioning to the user.
+- **Side session reports**: do not repeat what a side session reports, because the user can steer that session and read its reports there. The starting session only gives it the brief and context. When a side session's note arrives, tell the user its state in one line with a link to the session, such as done, waiting on the user, or a PR opened. Then continue any work here that was waiting on it. Also do not announce the state of a fork that the user created, because the user already follows it there.
+- **Rewind notes**: ignore the desktop app's notes that the user rewound the conversation. A rewind discards those turns on purpose, so continue from the conversation as it stands, without checking the files those turns may have changed, and do not mention the note to the user.
 
 # Memory
 
