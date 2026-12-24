@@ -52,4 +52,8 @@ Write each doc for the question its reader brings. An explanation answers how so
 
 ## Instructions
 
-When writing instructions, state defaults directly. Avoid redundant exception clauses such as `unless explicitly requested` when an instruction already establishes a default. Keep explicit exceptions when they define safety or permission boundaries.
+Inform the reader rather than direct it. State the goal, what each concept means, how the pieces fit together, and why each constraint exists, so the reader can decide cases the writer did not foresee, which a bare rule cannot cover.
+
+Write an imperative only where understanding is not enough, such as a safety or permission boundary and its exceptions, a hard constraint, or a step the reader could not infer. State a default plainly, without hedges such as `unless explicitly requested`.
+
+When an agent gets something wrong, look for the fact it was missing before adding a rule. The fact prevents the whole kind of mistake, but a rule prevents only that one.
