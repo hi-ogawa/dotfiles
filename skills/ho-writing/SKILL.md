@@ -52,6 +52,6 @@ Write each doc for the question its reader brings. An explanation answers how so
 
 ## Instructions
 
-Prefer informational writing over step-by-step rules. State the goal, what each concept or field means, and how the pieces fit together, because a reader who understands how things work can decide what to do in each case without a rule for it. Reserve imperative rules for hard boundaries, safety constraints, and non-obvious steps that a reader could not infer.
+Prefer informational writing over step-by-step rules. State the goal, what each concept or field means, and how the pieces fit together, because a reader who understands how things work can decide what to do in each case without a rule for it.
 
-When writing instructions, state defaults directly. Avoid redundant exception clauses such as `unless explicitly requested` when an instruction already establishes a default. Keep explicit exceptions when they define safety or permission boundaries.
+State defaults directly, without redundant exception clauses such as `unless explicitly requested`. Reserve imperative rules and explicit exceptions for safety or permission boundaries, hard constraints, and non-obvious steps that a reader could not infer.
