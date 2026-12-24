@@ -42,7 +42,7 @@ Claude Code manages its own worktrees under `<repo>/.claude/worktrees/` (`claude
 
 ### Desktop App Folder Access
 
-The Claude desktop app's file and diff panes show only folders granted to the session. The session's own folder is granted, and Claude grants another with `request_directory` or moves the session with `change_directory`. `permissions.additionalDirectories` in `settings.json` gives Claude Code access but does not grant a folder to the panes, and a shell `cd` does not move them either.
+The Claude desktop app's file and diff panes show only folders granted to the session. The session's own folder is granted, files under `/tmp` open without a grant, and Claude grants another with `request_directory` or moves the session with `change_directory`. `permissions.additionalDirectories` in `settings.json` gives Claude Code access but does not grant a folder to the panes, and a shell `cd` does not move them either.
 
 A grant asks the user to trust the folder as a workspace unless it sits inside an already trusted one. Trust is the same per-folder flag the CLI records in `~/.claude.json` when you accept its trust dialog, so trust these two folders once per machine by starting `claude` in each and accepting the dialog:
 

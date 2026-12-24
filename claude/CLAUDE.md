@@ -48,4 +48,4 @@ Keep scratch files outside the repository, for example in a temporary directory.
 
 # Links to files outside the working tree
 
-In the Claude desktop app, before linking or opening a file outside the session's folders, grant its folder with `request_directory`, so the link and the file pane can open it. Grant the narrowest folder that holds the files, such as the notes base directory or a review clone, never the home folder.
+In the Claude desktop app, before linking or opening a file outside the session's folders, grant its folder with `request_directory`, so the link and the file pane can open it. Grant the narrowest folder that holds the files, such as the notes base directory or a review clone, never the home folder. Files under `/tmp` open without a grant, so skip the grant there.
