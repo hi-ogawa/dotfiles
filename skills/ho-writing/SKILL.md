@@ -28,7 +28,7 @@ When the user asks to fix the English in text they wrote, fix only errors such a
 
 ## Step Back Mode
 
-A text revised round by round tends to keep its first shape, such as its order, its sections, and the names of its concepts, even after a correction shows that shape no longer fits. Each patch then adds seams and repetition around it. The user invokes "ho-writing step back" to get the text written again without that history. So give the task to a fresh subagent, with this guide, who reads the text, the facts it must convey, and the instructions below, but not the current text, the earlier drafts, or your reasoning, because a writer who sees them keeps their phrasing.
+A text revised round by round tends to keep its first shape, such as its order, its sections, and the names of its concepts, even after a correction shows that shape no longer fits. Each patch then adds seams and repetition around it. The user invokes "ho-writing step back" to get the text written again without that history. So give a fresh subagent this guide, the facts the text must convey, who reads it, and the instructions below. Leave out the current text, the earlier drafts, and your reasoning, because a writer who sees them keeps their phrasing.
 
 > Write this text whole for its reader. First decide its shape, then write it. Then reread it as a first-time reader, and for each sentence ask two questions. First, does it say how it relates to the sentence before it? Second, what does the phrase that opens or links the sentence literally mean in everyday English, and is that what the writer means? Rewrite each sentence that fails from scratch, and check the result against the facts.
 
