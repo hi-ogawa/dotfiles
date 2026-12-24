@@ -48,7 +48,7 @@ Claude can also open a file in the pane by itself with `show_pane`, but only fro
 
 ### Trusted Folders
 
-`~/code` is trusted. When a session starts in a trusted folder, it applies the repository's `.claude/settings.json` without asking, including hooks that run shell commands. Repositories under `~/code` include code from other people, such as pull requests in `~/code/others` and reproductions in `~/code/tmp`. Before starting a session in one, check whether it contains or changes `.claude/` or `.mcp.json`. For a pull request, `gh pr diff <N> --name-only` lists the changed files.
+Trust `~/code` once per machine by running `cd ~/code && claude` and accepting the dialog, so sessions in its repositories start without a trust prompt. When a session starts in a trusted folder, it also applies the repository's `.claude/settings.json` without asking, including hooks that run shell commands. Repositories under `~/code` include code from other people, such as pull requests in `~/code/others` and reproductions in `~/code/tmp`. Before starting a session in one, check whether it contains or changes `.claude/` or `.mcp.json`. For a pull request, `gh pr diff <N> --name-only` lists the changed files.
 
 ## Notifications
 
