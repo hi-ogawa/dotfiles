@@ -10,22 +10,11 @@ The board is the user's todo list, kept in a GitHub project. An item is an issue
 
 Use [`ghp`](https://github.com/hi-ogawa/ghp) to read and edit it. `ghp status` shows the configured project, and `ghp --help` lists the commands.
 
-## Buckets
+## Local conventions
 
-Status is the bucket:
+The board's own conventions, such as what each Status means and which fields label an item, live in `SKILL.local.md` next to this file. It is gitignored and kept per machine, so read it when it exists. Without it, go by the project's fields and their options.
 
-| Status | Meaning |
-| --- | --- |
-| No status | New, not sorted yet |
-| Backlog | Not now |
-| Ready | Soon |
-| In progress | Being worked on, by the user or an agent |
-| In review | Waiting for someone else, including a reply on an issue |
-| Done | Finished, or its issue or PR is closed |
-
-The order within a bucket is the priority.
-
-Area is the label, Work or Personal. Leave it empty when unclear.
+Which part of the board to read or label, such as an area, comes from what the user asks.
 
 ## Adding items
 

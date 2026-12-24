@@ -14,6 +14,8 @@ Both Claude and Codex include built-in "skill creator" meta skill, so ask the ag
 
 Use the `ho-` prefix for local personal skills so they stay clearly namespaced from built-in or third-party skills.
 
+A skill can keep material specific to one machine or account in `SKILL.local.md` next to its `SKILL.md`, in sections if it needs several. The file is gitignored, edited in place on each machine, and the skill says to read it when it exists.
+
 If a skill is renamed or removed, check the installed skill directories and clean up stale copies manually.
 
 ## Codex
