@@ -26,7 +26,7 @@ When a sentence you wrote is flagged during revision, first decide what the read
 
 When the user asks to fix the English in text they wrote, fix only errors such as grammar, word choice, and tense, and keep their wording and sentence structure, because the text is in their voice. This holds however the request is phrased, such as "fix English issues" or "fix English bugs". If a sentence still reads unclearly, suggest a rewrite instead of applying it.
 
-## Review Pass
+### Review Pass
 
 When the user invokes "ho-writing review", give the latest draft to a fresh subagent, because a draft written inside the surrounding text keeps that text's phrasing. Give it this guide, the facts the text must convey, and the instructions below, but not the surrounding text, the earlier drafts, or your reasoning.
 
@@ -42,14 +42,18 @@ When you create a PR or issue, add this line to its body. Put it first in an iss
 _Drafted by an AI agent._
 ```
 
-## Code Comments
+## Kinds of Text
+
+Each kind of text below serves a different reader, so each has its own guidance.
+
+### Code Comments
 
 Comment only what the code cannot say, such as a non-obvious reason or a constraint the types do not show. Do not restate a name or type, do not describe other files, and state a rationale once, where it is enforced.
 
-## Docs
+### Docs
 
 Write each doc for the question its reader brings. An explanation answers how something works and why, so a reader can follow it without the code open, and it does not inventory components, function names, or file lists, which the code already shows and which churn with every refactor. A reference answers what exists and what each thing is for. A guide answers what to do, including what to run when a command rejects something.
 
-## Instructions
+### Agent Instructions
 
 When writing instructions, state defaults directly. Avoid redundant exception clauses such as `unless explicitly requested` when an instruction already establishes a default. Keep explicit exceptions when they define safety or permission boundaries.
