@@ -6,7 +6,7 @@ Before running `./sync.sh apply`, run `./sync.sh diff` with the exact same file 
 
 ## Catching Up
 
-When the user asks to catch up dotfiles, the result is a decision on what to bring onto this machine, which the user then applies, so don't apply or save anything.
+When the user asks to catch up dotfiles, the result is a recommendation of what to bring onto this machine. The user decides what to apply, so don't apply or save anything.
 
 1. Pull the latest commits and summarize them.
 2. Read the full output of `./sync.sh status` and `./sync.sh diff`, not a truncated one, and summarize how the synced configs differ from the system.
