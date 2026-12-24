@@ -8,7 +8,7 @@ description: >-
 
 Text that lives outside the conversation is read later by people and agents who were not in it, so it has to stand on its own. This guide covers that text. When the user invokes it in a conversation, it also covers your replies for the rest of that conversation.
 
-## Prose
+## Style
 
 Write naturally for a first-time reader, without the awkward or defensive tone that builds up when text is revised alongside code changes. Describe what is, not what changed or what it no longer does.
 
@@ -18,7 +18,7 @@ Do not hard-wrap prose paragraphs in Markdown.
 
 Name the relation between clauses in words, such as `because`, `so`, `but`, or `which means`, rather than leaving it to a dash, a semicolon, a colon, or a comma the reader could misread. Keep punctuation for structure, such as a colon before a list.
 
-## Revision
+## Editing
 
 Text that accompanies work in progress, such as a PR description, an issue plan, or a design doc, costs an update on every change. While the work is iterating, update it only when the motivation, scope, or behavior a reader sees changes, and leave smaller drift for one pass at finalization, such as marking a PR ready for review or merging it. At that pass, reread it as a first-time reader and rewrite whatever no longer matches. If a change leaves the motivation, scope, and behavior alone but still makes the text inaccurate, the text describes internal details. Remove them rather than keep updating them, because the diff already shows them and they keep changing while the work iterates.
 
