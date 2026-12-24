@@ -32,7 +32,7 @@ The table lists the departures so far. Recheck them from time to time, because a
 | A note from a side session or a fork is reported to the user | Report a side session's state in one line, and nothing for a fork the user created | `CLAUDE.md`: Sessions and worktrees |
 | Rewind notes say to check files the discarded turns may have changed | Ignore them | `CLAUDE.md`: Sessions and worktrees |
 | Auto-memory saves corrections and preferences | Propose the change in `AGENTS.md` or these dotfiles | `CLAUDE.md`: Memory |
-| `show_pane` opens only files in folders granted to the session | Link files as Markdown links with absolute paths, and grant a folder only before `show_pane` | `CLAUDE.md`: Links to files outside the working tree, [Desktop App Folder Access](#desktop-app-folder-access) |
+| `show_pane` opens only files in folders granted to the session | Write absolute paths, not `~` paths, and grant a folder only before `show_pane` | `CLAUDE.md`: Links to files outside the working tree, [Desktop App Folder Access](#desktop-app-folder-access) |
 
 ### Worktrees
 
@@ -42,7 +42,7 @@ Claude Code manages its own worktrees under `<repo>/.claude/worktrees/` (`claude
 
 ### Desktop App Folder Access
 
-The Claude desktop app opens a Markdown link to a file in any folder, without a grant. A path in a code span becomes a link only under `/tmp`, so files elsewhere need the Markdown link form.
+The Claude desktop app turns an absolute file path into a link that opens from any folder, without a grant. This works for a Markdown link and for a path in a code span, but not for a path that starts with `~`.
 
 Claude's `show_pane` opens only files in the session's own folder or in a folder granted with `request_directory`. `change_directory` moves the session to another folder. `permissions.additionalDirectories` in `settings.json` gives Claude Code access but does not grant a folder to the panes, and a shell `cd` does not move them either. A grant can ask the user to trust the folder as a workspace. Trusting `~/code` through the CLI's trust dialog has not reliably skipped that prompt.
 
