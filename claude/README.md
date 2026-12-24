@@ -18,6 +18,21 @@ Multiple `CLAUDE.md` files can coexist at different scopes and are all loaded. P
 
 - [Memory and instructions docs](https://code.claude.com/docs/en/memory)
 
+## Countering the App's System Prompt
+
+Claude Code and the desktop app add their own system prompt and system reminders to every session. Some of their defaults conflict with this setup. `CLAUDE.md` is loaded with a note that it overrides default behavior, so a rule there can counter them. When an agent keeps doing something odd, first check whether the app's prompt asks for it. If it does, write a rule in `CLAUDE.md` that names the app's behavior and gives the reason to do otherwise.
+
+These `CLAUDE.md` sections counter app defaults:
+
+| App default | `CLAUDE.md` section |
+| --- | --- |
+| Polling CI is forbidden in favor of Auto-fix, which never reports passing checks | Waiting on CI |
+| Sessions and forks go into app worktrees under `.claude/worktrees/` | Sessions and worktrees |
+| Fork reminders say to isolate because another session works in this checkout | Sessions and worktrees |
+| A note from a side session or a fork is reported to the user in one line | Sessions and worktrees |
+| Rewind notes say to check files the discarded turns may have changed | Sessions and worktrees |
+| Auto-memory saves corrections and preferences | Memory |
+
 ## Worktrees
 
 Claude Code manages its own worktrees under `<repo>/.claude/worktrees/` (`claude -w`, EnterWorktree), and a forked session can receive a system reminder to isolate into one before editing. While a session is inside such a worktree, it can only switch to other worktrees there and refuses shell commands it cannot statically verify, which cannot be turned off. That conflicts with the [ho-worktrees](../skills/ho-worktrees/SKILL.md) sibling convention, so `CLAUDE.md` tells Claude to ignore the fork reminder.
