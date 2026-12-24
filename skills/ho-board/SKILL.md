@@ -12,16 +12,6 @@ Use [`ghp`](https://github.com/hi-ogawa/ghp) to read and edit it. `ghp status` s
 
 ## Local conventions
 
-The board's own conventions, such as what each Status means and which fields label an item, live in `SKILL.local.md` next to this file. It is gitignored and kept per machine, so read it when it exists. Without it, go by the project's fields and their options.
+The board's own conventions, such as what each Status means, which fields label an item, and where new items come from, live in `SKILL.local.md` next to this file. It is gitignored and kept per machine, so read it when it exists. Without it, go by the project's fields and their options.
 
 Which part of the board to read or label, such as an area, comes from what the user asks.
-
-## Adding items
-
-New items have no status by default.
-
-Items can come from anywhere, such as the user, an agent, or a GitHub search. One handy source is unread GitHub notifications that involve the user:
-
-```bash
-gh api --paginate 'notifications?participating=true' --jq '.[] | [.id, .reason, .subject.type, .subject.title, (.subject.url // "" | sub("api.github.com/repos/"; "github.com/") | sub("/pulls/"; "/pull/"))] | @tsv'
-```
