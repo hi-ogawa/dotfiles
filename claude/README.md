@@ -42,11 +42,13 @@ Claude Code manages its own worktrees under `<repo>/.claude/worktrees/` (`claude
 
 ### Desktop App Folder Access
 
-The Claude desktop app turns an absolute file path into a link that opens from any folder, without a grant. This works for a Markdown link and for a path in a code span, but not for a path that starts with `~`.
+To open a file from any folder, click a link to it in Claude's message. The link works when Claude writes the absolute path, but not a path that starts with `~`. No setup is needed.
 
-Claude's `show_pane` opens only files in the session's own folder or in a folder granted with `request_directory`. `change_directory` moves the session to another folder. `permissions.additionalDirectories` in `settings.json` gives Claude Code access but does not grant a folder to the panes, and a shell `cd` does not move them either. A grant can ask the user to trust the folder as a workspace. Trusting `~/code` through the CLI's trust dialog has not reliably skipped that prompt.
+Claude can also open a file in the pane by itself with `show_pane`, but only from the session's own folder or a folder granted with `request_directory`. A grant asks you to trust the folder, so Claude grants a folder only when it needs `show_pane`.
 
-Trust lets a project's `.claude/settings.json` apply without a prompt, including hooks that run shell commands. Under `~/code` that includes code from other people, such as pull requests from outside contributors in `~/code/others` and downloaded reproductions in `~/code/tmp`. Before starting a session in one, check whether it contains or changes `.claude/` or `.mcp.json`. For a pull request, `gh pr diff <N> --name-only` lists the changed files.
+### Trusted Folders
+
+`~/code` is trusted. When a session starts in a trusted folder, it applies the repository's `.claude/settings.json` without asking, including hooks that run shell commands. Repositories under `~/code` include code from other people, such as pull requests in `~/code/others` and reproductions in `~/code/tmp`. Before starting a session in one, check whether it contains or changes `.claude/` or `.mcp.json`. For a pull request, `gh pr diff <N> --name-only` lists the changed files.
 
 ## Notifications
 
