@@ -15,6 +15,7 @@ Readers meet this text cold, often in their second language, so each point below
 - **First-time reader**: write naturally, without the awkward or defensive tone that builds up when text is revised alongside code changes. Describe what is, not what changed or what it no longer does.
 - **Plain English**: write so readers at any level of English can follow, including non-native readers. Prefer short sentences, common words, and one idea per sentence over sophisticated phrasing, even when the result feels boring.
 - **Relations in words**: name the relation between clauses with words such as `because`, `so`, `but`, or `which means`, rather than leaving it to a dash, a semicolon, a colon, or a comma the reader could misread. Keep punctuation for structure, such as a colon before a list.
+- **Lists for independent points**: when a section holds points that could be read in any order, write them as a list, each led by a bold label that names its idea, so a reader can skim the labels and find the item they need. Lead into the list with a sentence or two that says what it holds and how the items relate, because a bare list leaves the reader to rebuild the story. If no label fits, the item does not have one idea yet. Keep prose where points build on each other, and keep each item's reason inside it.
 - **No hard wraps**: do not hard-wrap prose paragraphs in Markdown.
 
 ## Editing
