@@ -18,6 +18,8 @@ Do not hard-wrap prose paragraphs in Markdown.
 
 Name the relation between clauses in words, such as `because`, `so`, `but`, or `which means`, rather than leaving it to a dash, a semicolon, a colon, or a comma the reader could misread. Keep punctuation for structure, such as a colon before a list.
 
+When a section holds points that could be read in any order, write them as a list, each led by a bold label that names its idea, so a reader can skim the labels and find the item they need. Lead into the list with a sentence or two that says what it holds and how the items relate, because a bare list leaves the reader to rebuild the story. If no label fits, the item does not have one idea yet. Keep prose where points build on each other, and keep each item's reason inside it.
+
 ## Editing
 
 Text that accompanies work in progress, such as a PR description, an issue plan, or a design doc, costs an update on every change. While the work is iterating, update it only when the motivation, scope, or behavior a reader sees changes, and leave smaller drift for one pass at finalization, such as marking a PR ready for review or merging it. At that pass, reread it as a first-time reader and rewrite whatever no longer matches. If a change leaves the motivation, scope, and behavior alone but still makes the text inaccurate, the text describes internal details. Remove them rather than keep updating them, because the diff already shows them and they keep changing while the work iterates.
