@@ -6,7 +6,7 @@ description: >-
 
 # Writing
 
-When the user invokes this skill in a conversation, apply it to your replies as well for the rest of the conversation.
+Text that lives outside the conversation is read later by people and agents who were not in it, so it has to stand on its own. This guide covers that text. When the user invokes it in a conversation, it also covers your replies for the rest of that conversation.
 
 ## Prose
 
