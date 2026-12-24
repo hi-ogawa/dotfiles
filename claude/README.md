@@ -18,13 +18,29 @@ Multiple `CLAUDE.md` files can coexist at different scopes and are all loaded. P
 
 - [Memory and instructions docs](https://code.claude.com/docs/en/memory)
 
-## Worktrees
+## Departures from App Defaults
+
+Claude Code and the desktop app shape every session through their own system prompt, system reminders, and design. Some of these defaults conflict with this setup. `CLAUDE.md` is loaded with a note that it overrides default behavior, so a rule there can counter them. When an agent keeps doing something odd, first check whether the app asks for it. If it does, write a rule in `CLAUDE.md` that names the app's behavior and gives the reason to do otherwise.
+
+The table lists the departures so far. Recheck them from time to time, because a Claude Code or desktop app upgrade can fix or change the default a rule counters. A rule whose default is gone is dead weight, and a rule whose default changed may no longer counter it.
+
+| App default | What this setup does | Where |
+| --- | --- | --- |
+| Polling CI is forbidden in favor of Auto-fix, which never reports passing checks | Run one background `gh pr checks --watch` when the user asks | `CLAUDE.md`: Waiting on CI |
+| Sessions and forks go into app worktrees under `.claude/worktrees/` | Use sibling worktrees from [ho-worktrees](../skills/ho-worktrees/SKILL.md) | `CLAUDE.md`: Sessions and worktrees, [Worktrees](#worktrees) |
+| Fork reminders say to isolate because another session works in this checkout | Ignore them, because forks share the checkout on purpose | `CLAUDE.md`: Sessions and worktrees, [Worktrees](#worktrees) |
+| A note from a side session or a fork is reported to the user | Report a side session's state in one line, and nothing for a fork the user created | `CLAUDE.md`: Sessions and worktrees |
+| Rewind notes say to check files the discarded turns may have changed | Ignore them | `CLAUDE.md`: Sessions and worktrees |
+| Auto-memory saves corrections and preferences | Propose the change in `AGENTS.md` or these dotfiles | `CLAUDE.md`: Memory |
+| File and diff panes show only folders granted to the session | Grant a folder before linking a file in it, and trust `~/code` once per machine | `CLAUDE.md`: Links to files outside the working tree, [Desktop App Folder Access](#desktop-app-folder-access) |
+
+### Worktrees
 
 Claude Code manages its own worktrees under `<repo>/.claude/worktrees/` (`claude -w`, EnterWorktree), and a forked session can receive a system reminder to isolate into one before editing. While a session is inside such a worktree, it can only switch to other worktrees there and refuses shell commands it cannot statically verify, which cannot be turned off. That conflicts with the [ho-worktrees](../skills/ho-worktrees/SKILL.md) sibling convention, so `CLAUDE.md` tells Claude to ignore the fork reminder.
 
 - [Worktrees docs](https://code.claude.com/docs/en/worktrees.md)
 
-## Desktop App Folder Access
+### Desktop App Folder Access
 
 The Claude desktop app's file and diff panes show only folders granted to the session. The session's own folder is granted, and Claude grants another with `request_directory` or moves the session with `change_directory`. `permissions.additionalDirectories` in `settings.json` gives Claude Code access but does not grant a folder to the panes, and a shell `cd` does not move them either.
 
