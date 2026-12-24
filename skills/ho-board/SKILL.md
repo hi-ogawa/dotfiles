@@ -12,7 +12,7 @@ Use [`ghp`](https://github.com/hi-ogawa/ghp) to read and edit it. `ghp status` s
 
 ## Local conventions
 
-The board's own conventions, such as what each Status means and which fields label an item, live in `references/local.md` next to this file. It is gitignored and kept per machine, so read it when it exists. Without it, go by the project's fields and their options.
+The board's own conventions, such as what each Status means and which fields label an item, live in `SKILL.local.md` next to this file. It is gitignored and kept per machine, so read it when it exists. Without it, go by the project's fields and their options.
 
 Which part of the board to read or label, such as an area, comes from what the user asks.
 
