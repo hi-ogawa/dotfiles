@@ -26,7 +26,7 @@ When a sentence you wrote is flagged during revision, first decide what the read
 
 When the user asks to fix the English in text they wrote, fix only errors such as grammar, word choice, and tense, and keep their wording and sentence structure, because the text is in their voice. This holds however the request is phrased, such as "fix English issues" or "fix English bugs". If a sentence still reads unclearly, suggest a rewrite instead of applying it.
 
-### Step Back
+## Step Back Mode
 
 A text revised round by round tends to keep its first shape, such as its order, its sections, and the names of its concepts, even after a correction shows that shape no longer fits. Each patch then adds seams and repetition around it. The user invokes "ho-writing step back" to get the text written again without that history. So give the task to a fresh subagent, with this guide, who reads the text, the facts it must convey, and the instructions below, but not the current text, the earlier drafts, or your reasoning, because a writer who sees them keeps their phrasing.
 
