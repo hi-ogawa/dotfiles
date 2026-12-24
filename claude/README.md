@@ -22,7 +22,7 @@ Multiple `CLAUDE.md` files can coexist at different scopes and are all loaded. P
 
 Claude Code and the desktop app shape every session through their own system prompt, system reminders, and design. Some of these defaults conflict with this setup. `CLAUDE.md` is loaded with a note that it overrides default behavior, so a rule there can counter them. When an agent keeps doing something odd, first check whether the app asks for it. If it does, write a rule in `CLAUDE.md` that names the app's behavior and gives the reason to do otherwise.
 
-The table lists the departures so far.
+The table lists the departures so far. Recheck them from time to time, because a Claude Code or desktop app upgrade can fix or change the default a rule counters. A rule whose default is gone is dead weight, and a rule whose default changed may no longer counter it.
 
 | App default | What this setup does | Where |
 | --- | --- | --- |
