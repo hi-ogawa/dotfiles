@@ -27,7 +27,6 @@ A Markdown note can link to a small HTML page for the one part that needs it. Do
 Most of a page's design is your call. The points below set its pitch and priorities, and the one hard constraint.
 
 - **The reader's background**: pitch the content at the reader's evident background, which means assuming the prerequisites the conversation shows they have instead of simplifying until the text turns vague.
-- **Iteration speed over styling**: skip theming, dark mode, and visual polish that does not help the reader understand.
 - **Your own structure**: organize the content however you judge most effective for the request and the material. Choose the structure, visuals, and interaction from your own instinct, and write the first draft without reaching for a template or the references.
 - **Accuracy**: inspect the material in full first, such as the complete diff and enough surrounding code to explain behavior, and treat earlier explorations as context rather than a specification. Verify every claim and drawn structure against the actual code, and keep illustrative values distinguishable from measured ones.
 
