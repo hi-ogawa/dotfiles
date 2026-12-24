@@ -52,8 +52,8 @@ Write each doc for the question its reader brings. An explanation answers how so
 
 ## Instructions
 
-The reader of an instruction is an agent acting in cases its writer did not foresee. So inform it rather than direct it. State the goal, what each concept or field means, how the pieces fit together, and why each constraint exists, because a reader who understands how things work can decide each case without a rule for it. A rule without its reason covers only the cases its writer imagined, so the next case either breaks it or needs another exception.
+Inform the reader rather than direct it. State the goal, what each concept means, how the pieces fit together, and why each constraint exists, so the reader can decide cases the writer did not foresee, which a bare rule cannot cover.
 
-A capable newcomer who knew the facts would get most things right, so an imperative earns its place only where understanding is not enough. That means safety and permission boundaries, hard constraints, and non-obvious steps the reader could not infer. Spell out any exception to a boundary, because the reader cannot infer that either. State other defaults plainly, without a clause such as `unless explicitly requested`, because every default already gives way to an explicit request.
+Write an imperative only where understanding is not enough, such as a safety or permission boundary and its exceptions, a hard constraint, or a step the reader could not infer. State a default plainly, without hedges such as `unless explicitly requested`.
 
-When an agent got something wrong, ask what it did not know before adding a rule against what it did. The missing fact usually prevents the whole kind of mistake, but a rule prevents only that one.
+When an agent gets something wrong, look for the fact it was missing before adding a rule. The fact prevents the whole kind of mistake, but a rule prevents only that one.
