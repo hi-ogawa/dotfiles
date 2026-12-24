@@ -11,7 +11,7 @@ Create the PR as a draft, and write its description following `ho-writing`.
 - Put related links first as bullets, e.g. `- closes <url>`, `- follow-up to <url>`, `- part of <url>`, `- stacked on <url>`, `- review artifact <url>`.
 - Put the agent marker line right after the link bullets.
 - Title follows the repo's commit convention.
-- Stack a PR that builds on another with `gh stack`, and read `gh stack --help` for its commands. A stack is linear, and GitHub refuses to retarget a PR inside one, so when a dependency would not form a linear stack, base the PR on `main`, link it as `- depends on <url>`, and tell the user.
+- Stack a PR that builds on another with `gh stack`, and read `gh stack --help` for its commands.
 
 ## Scope
 
