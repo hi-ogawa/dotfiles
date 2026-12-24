@@ -24,6 +24,7 @@ The goal is a description a reviewer can skim for the most information per line.
 - Organize the description into `###` sections. `### Why` and `### What` are the minimal starting point, and the rest is a case-by-case call on what helps a reader of this PR, such as a `### Notes` for what explains or qualifies the change, or sections that split a large change by area.
 - Show the change with a minimal snippet, table, list, or diagram when it says more than prose would. Lead into it with a sentence or two of prose that says what it shows and how it fits the section, because a table or snippet on its own leaves the reader to rebuild the story.
 - Leave out routine validation, such as lint, tests, or CI passing, which the checks already show and which says nothing about the change.
+- Record actions that belong to the change but leave no trace in the diff, such as local config edits, settings changed in another service, or manual steps a reader must repeat, because the description is their only lasting record.
 - Prefer behavior a user or reviewer sees over internals such as function names, file paths, or types, because the diff already shows them, and they change with every round of review, so the description would keep going stale. Time updates following the Revision section.
 
 ## Screenshots
