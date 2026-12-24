@@ -52,4 +52,10 @@ Write each doc for the question its reader brings. An explanation answers how so
 
 ## Instructions
 
-When writing instructions, state defaults directly. Avoid redundant exception clauses such as `unless explicitly requested` when an instruction already establishes a default. Keep explicit exceptions when they define safety or permission boundaries.
+The reader of an instruction is an agent acting in situations the writer did not foresee. So inform it rather than direct it. Give it the purpose, the facts it cannot see from where it stands, the constraints, and what goes wrong and why, and then let it make the call. A rule without its reason covers only the cases its writer imagined, so the next case either breaks it or needs another exception.
+
+Keep imperatives for boundaries, such as permissions, safety, and external actions, and for traps where judgment reliably goes wrong. To decide whether an instruction is needed, ask whether a capable newcomer who knew the facts would act well without it. If they would, write the fact instead.
+
+When an agent got something wrong, ask what it did not know before adding a rule against what it did. The missing fact usually prevents the whole kind of mistake, but a rule prevents only that one.
+
+State defaults directly. Avoid redundant exception clauses such as `unless explicitly requested` when an instruction already establishes a default. Keep explicit exceptions when they define safety or permission boundaries.
