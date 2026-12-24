@@ -24,7 +24,7 @@ A Markdown note can link to a small HTML page for the one part that needs it. Do
 
 ### Write for the reader
 
-Most of a page's design is your call. The points below set its pitch and priorities, and the one hard constraint.
+Most of a page's design is your call. The points below set its pitch, leave its structure to you, and name the one hard constraint.
 
 - **The reader's background**: pitch the content at the reader's evident background, which means assuming the prerequisites the conversation shows they have instead of simplifying until the text turns vague.
 - **Your own structure**: organize the content however you judge most effective for the request and the material. Choose the structure, visuals, and interaction from your own instinct, and write the first draft without reaching for a template or the references.
