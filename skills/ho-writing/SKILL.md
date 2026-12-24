@@ -18,8 +18,6 @@ Readers meet this text cold, often in their second language, so each point below
 - **Lists for independent points**: when a section holds points that could be read in any order, write them as a list, each led by a bold label that names its idea, so a reader can skim the labels and find the item they need. Lead into the list with a sentence or two that says what it holds and how the items relate, because a bare list leaves the reader to rebuild the story. If no label fits, the item does not have one idea yet. Keep prose where points build on each other, and keep each item's reason inside it.
 - **No hard wraps**: do not hard-wrap prose paragraphs in Markdown.
 
-When a section holds points that could be read in any order, write them as a list, each led by a bold label that names its idea, so a reader can skim the labels and find the item they need. Lead into the list with a sentence or two that says what it holds and how the items relate, because a bare list leaves the reader to rebuild the story. If no label fits, the item does not have one idea yet. Keep prose where points build on each other, and keep each item's reason inside it.
-
 ## Editing
 
 How much to rewrite depends on whose text it is and why it changes: your own text while the work moves, a sentence of yours that was flagged, or the user's own text.
