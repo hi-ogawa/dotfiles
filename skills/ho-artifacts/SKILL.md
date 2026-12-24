@@ -24,13 +24,10 @@ A Markdown note can link to a small HTML page for the one part that needs it. Do
 
 ### Write for the reader
 
-Pitch the content at the reader's evident background, which means assuming the prerequisites the conversation shows they have instead of simplifying until the text turns vague.
-
-Optimize for iteration speed over styling. Skip theming, dark mode, and visual polish that does not help the reader understand.
-
-Beyond that, organize the content however you judge most effective for the request and the material. Choose the structure, visuals, and interaction from your own instinct, and write the first draft without reaching for a template or the references.
-
-The one constraint is accuracy. Inspect the material in full first, such as the complete diff and enough surrounding code to explain behavior, and treat earlier explorations as context rather than a specification. Verify every claim and drawn structure against the actual code, and keep illustrative values distinguishable from measured ones.
+- **The reader's background**: pitch the content at the reader's evident background, which means assuming the prerequisites the conversation shows they have instead of simplifying until the text turns vague.
+- **Iteration speed over styling**: skip theming, dark mode, and visual polish that does not help the reader understand.
+- **Your own structure**: beyond that, organize the content however you judge most effective for the request and the material. Choose the structure, visuals, and interaction from your own instinct, and write the first draft without reaching for a template or the references.
+- **Accuracy**: this is the one constraint. Inspect the material in full first, such as the complete diff and enough surrounding code to explain behavior, and treat earlier explorations as context rather than a specification. Verify every claim and drawn structure against the actual code, and keep illustrative values distinguishable from measured ones.
 
 ### Pickable pages
 
@@ -60,19 +57,22 @@ Keep the page in one self-contained `.html` file. External scripts and styles fr
 
 ### Sharing
 
-When the user asks to share an HTML page, create an unlisted gist and send the user its URL on the artifacts site, which serves gist files as real pages. The URL includes the gist owner's login.
+Share an artifact when the user asks.
 
-```bash
-gh gist create app.html --desc "App description"
-gh api user --jq .login
-```
+- **HTML pages**: create an unlisted gist and send the user its URL on the artifacts site, which serves gist files as real pages. The URL includes the gist owner's login.
 
-```text
-https://artifacts.hiro18181.workers.dev/_gist/<user>/<gist-id>/<filename>
-```
+  ```bash
+  gh gist create app.html --desc "App description"
+  gh api user --jq .login
+  ```
 
-The site also serves files from a GitHub repository at `/_github/<user>/<repo>/<ref>/<path>`, which suits a page already committed to a repository, such as one on a PR branch. It serves only gists and repositories of the users in its `ALLOWED_USERS` list. It caches each response for 5 minutes, so when the user needs an exact version right away, send a gist revision URL `/_gist/<user>/<gist-id>/<rev>/<filename>` or use a commit SHA as `<ref>`.
+  ```text
+  https://artifacts.hiro18181.workers.dev/_gist/<user>/<gist-id>/<filename>
+  ```
 
-When the user asks to share Markdown notes with SVG figures, publish the topic's notes and figures as one gist and send the user the gist URL, because gist renders the Markdown itself. Gist breaks relative image links and has no directories, so as a temporary workaround, create the gist first, then update its copies of the notes so each image link points to `https://gist.githubusercontent.com/<user>/<gist-id>/raw/img-<n>-<basename>`. Keep the local notes' relative links unchanged. Gist lists files by name, so upload the notes as `<n>-<name>.md` and the images as `img-<n>-<basename>`, each numbered in reading order from 0 with the primary note first. Name each note for what it covers, such as the topic for the primary note. This makes the gist open on the primary note and keeps both groups in order.
-
-Unlisted gists are readable by anyone with the URL, and every page on the artifacts site shares one origin. Check for secrets, local paths, and sensitive data first, and give browser storage an app-specific prefix.
+- **Pages in a repository**: the site also serves files from a GitHub repository at `/_github/<user>/<repo>/<ref>/<path>`, which suits a page already committed to a repository, such as one on a PR branch.
+- **What the site serves**: it serves only gists and repositories of the users in its `ALLOWED_USERS` list. It caches each response for 5 minutes, so when the user needs an exact version right away, send a gist revision URL `/_gist/<user>/<gist-id>/<rev>/<filename>` or use a commit SHA as `<ref>`.
+- **Markdown notes with SVG figures**: publish the topic's notes and figures as one gist and send the user the gist URL, because gist renders the Markdown itself. Gist breaks relative image links and has no directories, so as a temporary workaround:
+  - Create the gist first, then update its copies of the notes so each image link points to `https://gist.githubusercontent.com/<user>/<gist-id>/raw/img-<n>-<basename>`. Keep the local notes' relative links unchanged.
+  - Upload the notes as `<n>-<name>.md` and the images as `img-<n>-<basename>`, each numbered in reading order from 0 with the primary note first, and name each note for what it covers, such as the topic for the primary note. Gist lists files by name, so this makes the gist open on the primary note and keeps both groups in order.
+- **Before sharing**: unlisted gists are readable by anyone with the URL, and every page on the artifacts site shares one origin. So check for secrets, local paths, and sensitive data first, and give browser storage an app-specific prefix.
