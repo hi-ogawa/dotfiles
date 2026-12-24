@@ -11,7 +11,7 @@ Create the PR as a draft, and write its description following `ho-writing`.
 - Put related links first as bullets, e.g. `- closes <url>`, `- follow-up to <url>`, `- part of <url>`, `- stacked on <url>`, `- review artifact <url>`.
 - Put the agent marker line right after the link bullets.
 - Title follows the repo's commit convention.
-- GitHub's stacked PRs only support a linear stack, and it refuses to retarget a PR inside one. When a PR depends on another in a way that would not form a linear stack, base it on `main`, link the dependency as `- depends on <url>`, and tell the user.
+- A PR that builds on another belongs in a GitHub stack, which shows the chain on each PR. Link the PRs bottom to top with `gh stack link <pr> <pr>...` from the `github/gh-stack` extension. It takes PR numbers or branches and needs no local stack tracking, so it fits branches created by `ho-worktrees`. A stack is linear, and GitHub refuses to retarget a PR inside one, so when a PR depends on another in a way that would not form a linear stack, base it on `main`, link the dependency as `- depends on <url>`, and tell the user.
 
 ## Scope
 
