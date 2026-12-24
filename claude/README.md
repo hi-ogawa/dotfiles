@@ -32,7 +32,7 @@ The table lists the departures so far. Recheck them from time to time, because a
 | A note from a side session or a fork is reported to the user | Report a side session's state in one line, and nothing for a fork the user created | `CLAUDE.md`: Sessions and worktrees |
 | Rewind notes say to check files the discarded turns may have changed | Ignore them | `CLAUDE.md`: Sessions and worktrees |
 | Auto-memory saves corrections and preferences | Propose the change in `AGENTS.md` or these dotfiles | `CLAUDE.md`: Memory |
-| File and diff panes show only folders granted to the session | Grant a folder before linking a file in it, and trust `~/code` once per machine | `CLAUDE.md`: Links to files outside the working tree, [Desktop App Folder Access](#desktop-app-folder-access) |
+| `show_pane` opens only files in folders granted to the session | Link files as Markdown links with absolute paths, and grant a folder only before `show_pane` | `CLAUDE.md`: Links to files outside the working tree, [Desktop App Folder Access](#desktop-app-folder-access) |
 
 ### Worktrees
 
@@ -42,18 +42,11 @@ Claude Code manages its own worktrees under `<repo>/.claude/worktrees/` (`claude
 
 ### Desktop App Folder Access
 
-The Claude desktop app's file and diff panes show only folders granted to the session. The session's own folder is granted, files under `/tmp` open without a grant, and Claude grants another with `request_directory` or moves the session with `change_directory`. `permissions.additionalDirectories` in `settings.json` gives Claude Code access but does not grant a folder to the panes, and a shell `cd` does not move them either.
+The Claude desktop app opens a Markdown link to a file in any folder, without a grant. A path in a code span becomes a link only under `/tmp`, so files elsewhere need the Markdown link form.
 
-A grant asks the user to trust the folder as a workspace unless it sits inside an already trusted one. Trust is the same per-folder flag the CLI records in `~/.claude.json` when you accept its trust dialog, so trust these two folders once per machine by starting `claude` in each and accepting the dialog:
+Claude's `show_pane` opens only files in the session's own folder or in a folder granted with `request_directory`. `change_directory` moves the session to another folder. `permissions.additionalDirectories` in `settings.json` gives Claude Code access but does not grant a folder to the panes, and a shell `cd` does not move them either. A grant can ask the user to trust the folder as a workspace. Trusting `~/code` through the CLI's trust dialog has not reliably skipped that prompt.
 
-```bash
-cd ~/code && claude
-cd ~/.local/share/ho-dev-notes && claude
-```
-
-Trusting `~/code` covers every repository under it and the sibling worktrees from [ho-worktrees](../skills/ho-worktrees/SKILL.md). Trusting a single repository does not cover its sibling worktrees, because they sit next to it rather than inside it. Trusting the notes folder lets notes from [ho-dev-notes](../skills/ho-dev-notes/SKILL.md) open in the file pane without a prompt.
-
-Trust also lets a project's `.claude/settings.json` apply without a prompt, including hooks that run shell commands. Under `~/code` that includes code from other people, such as pull requests from outside contributors in `~/code/others` and downloaded reproductions in `~/code/tmp`. Before starting a session in one, check whether it contains or changes `.claude/` or `.mcp.json`. For a pull request, `gh pr diff <N> --name-only` lists the changed files.
+Trust lets a project's `.claude/settings.json` apply without a prompt, including hooks that run shell commands. Under `~/code` that includes code from other people, such as pull requests from outside contributors in `~/code/others` and downloaded reproductions in `~/code/tmp`. Before starting a session in one, check whether it contains or changes `.claude/` or `.mcp.json`. For a pull request, `gh pr diff <N> --name-only` lists the changed files.
 
 ## Notifications
 
