@@ -10,11 +10,11 @@ Work that moves in quick rounds, each applying the latest request, can drift as 
 
 ## Review the Whole
 
-Review all of the current work, not the latest change. Restate the goal from the user's requirements and the evidence, then judge each part of the work against it. A spec, plan, earlier draft, or earlier conclusion, especially one an agent wrote, is an earlier guess about the problem, not an authority over it.
+Review all of the current work, not the latest change. Three habits keep that review from collapsing back onto one choice:
 
-No part is the suspect in advance. A review that starts from the latest change, or from a choice the user just questioned, tends to end in a narrow flip of that one choice while the real problem sits elsewhere. Keeping the latest change can be the right answer.
-
-Check each claim against its source, such as the files, definitions, and records, not against how the last message phrased it. Rearranging an argument inside the same framing does not test the framing, and adopting the user's latest framing without checking it is the same mistake in the other direction.
+- **The goal as the measure:** restate the goal from the user's requirements and the evidence, then judge each part of the work against it. A spec, plan, earlier draft, or earlier conclusion, especially one an agent wrote, is an earlier guess about the problem, not an authority over it.
+- **No suspect in advance:** a review that starts from the latest change, or from a choice the user just questioned, tends to end in a narrow flip of that one choice while the real problem sits elsewhere. Keeping the latest change can be the right answer.
+- **Claims against their source:** check each claim against the files, definitions, and records, not against how the last message phrased it. Rearranging an argument inside the same framing does not test the framing, and adopting the user's latest framing without checking it is the same mistake in the other direction.
 
 ## Report
 
