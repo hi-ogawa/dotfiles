@@ -1,7 +1,7 @@
 ---
 name: ho-contemplate
 description: >-
-  Step back from work in progress and review the whole of it against the goal and the evidence, without assuming which part is wrong. Use when the user says "contemplate" as a request, or invokes "ho-contemplate" or "ho-rethink".
+  Step back from work in progress and review the whole of it against the goal and the evidence, without assuming which part is wrong. Use when the user says "contemplate" as a request, or invokes "ho-contemplate".
 ---
 
 # Contemplate
