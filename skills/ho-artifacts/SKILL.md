@@ -68,11 +68,11 @@ Share an artifact when the user asks. HTML pages go through the artifacts site a
   ```
 
   ```text
-  https://artifacts.hiro18181.workers.dev/_gist/<user>/<gist-id>/<filename>
+  https://artifacts.hiro18181.workers.dev/gist/<user>/<gist-id>/<filename>
   ```
 
-- **Pages in a repository**: the site also serves files from a GitHub repository at `/_github/<user>/<repo>/<ref>/<path>`, which suits a page already committed to a repository, such as one on a PR branch.
-- **What the site serves**: it serves only gists and repositories of the users in its `ALLOWED_USERS` list. It caches each response for 5 minutes, so when the user needs an exact version right away, send a gist revision URL `/_gist/<user>/<gist-id>/<rev>/<filename>` or use a commit SHA as `<ref>`.
+- **Pages in a repository**: the site also serves files from a GitHub repository at `/github/<user>/<repo>/<ref>/<path>`, which suits a page already committed to a repository, such as one on a PR branch.
+- **What the site serves**: it serves only gists and repositories of the users in its `ALLOWED_USERS` list. It caches each response for 5 minutes, so when the user needs an exact version right away, send a gist revision URL `/gist/<user>/<gist-id>/<rev>/<filename>` or use a commit SHA as `<ref>`.
 - **Markdown notes with SVG figures**: publish the topic's notes and figures as one gist and send the user the gist URL, because gist renders the Markdown itself. Gist breaks relative image links and has no directories, so as a temporary workaround:
   - Create the gist first, then update its copies of the notes so each image link points to `https://gist.githubusercontent.com/<user>/<gist-id>/raw/img-<n>-<basename>`. Keep the local notes' relative links unchanged.
   - Upload the notes as `<n>-<name>.md` and the images as `img-<n>-<basename>`, each numbered in reading order from 0 with the primary note first, and name each note for what it covers, such as the topic for the primary note. Gist lists files by name, so this makes the gist open on the primary note and keeps both groups in order.
