@@ -17,6 +17,8 @@ Create the PR as a draft, and write its description following `ho-writing`.
 
 A PR is a draft for evaluating a change, so it shows the whole intended change. Scope it by intent, not by what avoids overlap with other open PRs. PRs that overlap, duplicate each other, or conflict are fine, because conflicts are resolved when one of them lands. Do not split, narrow, fold, or close a PR to avoid them.
 
+Alternative PRs for the same intent, such as two designs offered for the user to pick from, stay open until one merges. That merge settles the choice, so close the others right away, without asking first, with a comment that names the merged PR. Then clean up their worktrees and branches as `ho-worktrees` describes for a closed PR.
+
 ## Description
 
 The goal is a description a reviewer can skim for the most information per line. The points below are defaults that usually serve it, so judge each against the PR at hand and drop or bend any that would only add length.
