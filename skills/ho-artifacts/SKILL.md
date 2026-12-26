@@ -8,7 +8,7 @@ description: >-
 
 Turn a dev process (PR review, architecture exploration, bug triage, design exploration) into something visual when a picture, a layout, or interaction communicates better than plain Markdown.
 
-This skill delegates the content to you and fixes only the workflow around it. The deliverable is a local file next to the topic's notes, which the user opens directly. Share it only when the user asks. The mechanics below are required so artifacts stay easy to find. Everything else is your call.
+This skill leaves the content to the agent and fixes only the workflow around it. The deliverable is a local file next to the topic's notes, which the user opens directly. Share it only when the user asks. The mechanics below are required so artifacts stay easy to find. Everything else is the agent's call.
 
 ## Authoring
 
@@ -20,19 +20,19 @@ Pick the lightest medium that carries the material, because a richer medium that
 2. **Markdown with SVG figures** when the explanation needs pictures but each picture can be static. Narrative explanations usually belong here: short steps in Markdown, each paired with a figure that shows exactly that step's point.
 3. **HTML** only when the material needs what a page alone gives: motion or manipulation that is itself the point, a layout Markdown cannot express such as a UI mockup or a dense side-by-side comparison, or computation from inputs or data.
 
-A Markdown note can link to a small HTML page for the one part that needs it. Do not add interaction as a stand-in for an explanation, or prose as a stand-in for a picture. When the request leaves the medium open, pick one and name it in your reply so the user can redirect before the details matter.
+A Markdown note can link to a small HTML page for the one part that needs it. Do not add interaction as a stand-in for an explanation, or prose as a stand-in for a picture. When the request leaves the medium open, pick one and name it in the reply so the user can redirect before the details matter.
 
 ### Write for the reader
 
-Most of a page's design is your call. The points below set its pitch, leave its structure to you, and name the one hard constraint.
+Most of a page's design is the agent's call. The points below set its pitch, leave its structure open, and name the one hard constraint.
 
 - **The reader's background**: pitch the content at the reader's evident background, which means assuming the prerequisites the conversation shows they have instead of simplifying until the text turns vague.
-- **Your own structure**: organize the content however you judge most effective for the request and the material. Choose the structure, visuals, and interaction from your own instinct, and write the first draft without reaching for a template or the references.
+- **Own structure**: organize the content in whatever way best fits the request and the material. Choose the structure, visuals, and interaction by instinct, and write the first draft without reaching for a template or the references.
 - **Accuracy**: inspect the material in full first, such as the complete diff and enough surrounding code to explain behavior, and treat earlier explorations as context rather than a specification. Verify every claim and drawn structure against the actual code, and keep illustrative values distinguishable from measured ones.
 
 ### Pickable pages
 
-When a page shows candidates for the user to choose from, make them pickable. The user picks and adds notes on each candidate, with your recommendation preselected, and one button copies the picks as text to paste back into the session, with no preview of the copied text. Leave it out when the user asks for not pickable.
+When a page shows candidates for the user to choose from, make them pickable. The user picks and adds notes on each candidate, with the agent's recommendation preselected, and one button copies the picks as text to paste back into the session, with no preview of the copied text. Leave it out when the user asks for not pickable.
 
 ## Iteration
 

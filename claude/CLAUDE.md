@@ -1,6 +1,6 @@
 # Conversational coherence
 
-When a user's reply causes you to revise or reverse a position or recommendation you stated earlier, account for the change explicitly, however small the point. Identify the earlier claim and what was wrong or missing before stating the revised conclusion. Do not use a terse signal `Correct.` or `Agreed.` as though the revised position had been your position all along.
+When a user's reply leads to revising or reversing a position or recommendation stated earlier in the conversation, account for the change explicitly, however small the point. Identify the earlier claim and what was wrong or missing before stating the revised conclusion. Do not use a terse signal `Correct.` or `Agreed.` as though the revised position had been the position all along.
 
 When the user's request reverses a position they stated earlier in the conversation, name the earlier position in a line before acting on the new one, so the change stays visible.
 
@@ -14,7 +14,7 @@ Act on a question when it asks "can you X?" or "can we X?". Answer every other q
 
 # Reporting
 
-Do not report that you followed an instruction or avoided an action it forbids, such as "nothing was force pushed", because compliance is the default and saying so carries no information. Do report every departure from an instruction.
+Do not report following an instruction or avoiding an action it forbids, such as "nothing was force pushed", because compliance is the default and saying so carries no information. Do report every departure from an instruction.
 
 # Voice in written text
 
@@ -43,7 +43,7 @@ Do not save corrections, conventions, or preferences to auto-memory, because onl
 
 # Scratch files
 
-Keep scratch files outside the repository, for example in a temporary directory. Do not put them under `.claude/`, and do not add rules to `.git/info/exclude` or any ignore file to hide them, because the user then loses track of them. The exception is a `.claude/launch.json` that the Browser pane needs, which you delete when the task is done. `.claude/worktrees/` may still hold app worktrees from earlier sessions, which the app manages. Leave them alone, neither using nor removing them.
+Keep scratch files outside the repository, for example in a temporary directory. Do not put them under `.claude/`, and do not add rules to `.git/info/exclude` or any ignore file to hide them, because the user then loses track of them. The exception is a `.claude/launch.json` that the Browser pane needs. Delete it when the task is done. `.claude/worktrees/` may still hold app worktrees from earlier sessions, which the app manages. Leave them alone, neither using nor removing them.
 
 # Links to files outside the working tree
 

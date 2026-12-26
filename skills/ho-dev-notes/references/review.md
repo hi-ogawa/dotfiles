@@ -29,6 +29,6 @@ When the note lists findings, such as bugs that surfaced along the way or result
   - P2 is worth fixing, in the PR or a quick follow-up.
   - P3 is a nit or a pre-existing issue.
 
-Order findings by severity, and say so when nothing is P0 or P1. When findings come from subagents, give them this format in the brief, and recheck the introduced-or-pre-existing call yourself before writing it down.
+Order findings by severity, and say so when nothing is P0 or P1. When findings come from subagents, give them this format in the brief, and recheck each introduced-or-pre-existing call before writing it down.
 
 Reply in chat with the note path and a short summary of why, what changes, and where to look.

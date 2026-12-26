@@ -20,23 +20,23 @@ Readers meet this text cold, often in their second language, so each point below
 
 ## Editing
 
-How much to rewrite depends on whose text it is and why it changes: your own text while the work moves, a sentence of yours that was flagged, or the user's own text.
+How much to rewrite depends on whose text it is and why it changes: agent-written text while the work moves, an agent-written sentence that was flagged, or the user's own text.
 
 - **Text for work in progress**: a PR description, an issue plan, or a design doc costs an update on every change. While the work is iterating, update it only when the motivation, scope, or behavior a reader sees changes, and leave smaller drift for one first-time-reader pass at finalization, such as marking a PR ready for review or merging it. If a change makes the text inaccurate without touching those three, the text describes internal details, so remove them, because the diff already shows them and they keep changing.
-- **A flagged sentence**: when a sentence you wrote is flagged, first decide what the reader needs from it at that point in the section, then rewrite it for that purpose. Patching only the flagged words keeps a sentence that may not be doing its job.
+- **A flagged sentence**: when an agent-written sentence is flagged, first decide what the reader needs from it at that point in the section, then rewrite it for that purpose. Patching only the flagged words keeps a sentence that may not be doing its job.
 - **The user's English**: when the user asks to fix the English in text they wrote, however the request is phrased, such as "fix English issues" or "fix English bugs", fix only errors such as grammar, word choice, and tense. Keep their wording and sentence structure, because the text is in their voice. If a sentence still reads unclearly, suggest a rewrite instead of applying it.
 
 ## Step Back Mode
 
-A text revised round by round tends to keep its first shape, such as its order, its sections, and the names of its concepts, even after a correction shows that shape no longer fits. Each patch then adds seams and repetition around it. The user invokes "ho-writing step back" to get the text written again without that history. So give a fresh subagent this guide, the facts the text must convey, who reads it, and the instructions below. Leave out the current text, the earlier drafts, and your reasoning, because a writer who sees them keeps their phrasing.
+A text revised round by round tends to keep its first shape, such as its order, its sections, and the names of its concepts, even after a correction shows that shape no longer fits. Each patch then adds seams and repetition around it. The user invokes "ho-writing step back" to get the text written again without that history. So give a fresh subagent this guide, the facts the text must convey, who reads it, and the instructions below. Leave out the current text, the earlier drafts, and the reasoning behind them, because a writer who sees them keeps their phrasing.
 
 > Write this text whole for its reader. First decide its shape, then write it. Then reread it as a first-time reader, and for each sentence ask two questions. First, does it say how it relates to the sentence before it? Second, what does the phrase that opens or links the sentence literally mean in everyday English, and is that what the writer means? Rewrite each sentence that fails from scratch, and check the result against the facts.
 
-Check the subagent's text against the facts yourself before you present it.
+Check the subagent's text against the facts before presenting it.
 
 ## Agent Marker
 
-When you create a PR or issue, add this line to its body. Put it first in an issue body, keep it on every later edit, and leave removing it to the user after review.
+When creating a PR or issue, add this line to its body. Put it first in an issue body, keep it on every later edit, and leave removing it to the user after review.
 
 ```markdown
 _Drafted by an AI agent._
