@@ -64,5 +64,5 @@ An instruction's reader is an agent acting later, in cases its writer could not 
 
 - **Inform rather than direct**: state the goal, what each concept means, how the pieces fit together, and why each constraint exists, so the reader can decide cases the writer did not foresee, which a bare rule cannot cover.
 - **Third person**: refer to the agent without "you", because a person reviewing the instruction reads "you" as themselves, which is most confusing next to "the user". "The user" is the person, and "the agent" appears only where a sentence has to tell the two apart.
-- **Imperatives**: write one only where understanding is not enough, such as a safety or permission boundary and its exceptions, a hard constraint, or a step the reader could not infer. State a default plainly, without hedges such as `unless explicitly requested`.
-- **After a mistake**: when an agent gets something wrong, look for the fact it was missing before adding a rule. The fact prevents the whole kind of mistake, but a rule prevents only that one.
+- **Commands only where explaining is not enough**: write an imperative only for a safety or permission boundary and its exceptions, a hard constraint, or a step the reader could not infer, because understanding alone does not settle those. State a default plainly, without hedges such as `unless explicitly requested`.
+- **Add the missing fact, not a rule**: when an agent gets something wrong, look for the fact it was missing before adding a rule. The fact prevents the whole kind of mistake, but a rule prevents only that one.
