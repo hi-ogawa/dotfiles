@@ -63,6 +63,6 @@ Write each doc for the question its reader brings.
 An instruction's reader is an agent acting later, in cases its writer could not list, so the writing aims at understanding rather than coverage.
 
 - **Inform rather than direct**: state the goal, what each concept means, how the pieces fit together, and why each constraint exists, so the reader can decide cases the writer did not foresee, which a bare rule cannot cover.
-- **Name each party by its role**: refer to the agent without "you", because a person reviewing the instruction reads "you" as themselves, so a sentence with both "you" and "the user" seems to name the same person twice. "The agent" appears only where a sentence has to tell it apart from the user.
+- **Name each party by its role**: avoid addressing the agent as "you", because "you" can also read as the person reading the instruction. Most sentences need no one named, such as "Run the tests first". Where a sentence has to say who acts, name the role, the agent or the user.
 - **Commands only where explaining is not enough**: write an imperative only for a safety or permission boundary and its exceptions, a hard constraint, or a step the reader could not infer, because understanding alone does not settle those. State a default plainly, without hedges such as `unless explicitly requested`.
 - **Add the missing fact, not a rule**: when an agent gets something wrong, look for the fact it was missing before adding a rule. The fact prevents the whole kind of mistake, but a rule prevents only that one.
