@@ -32,7 +32,7 @@ The table lists the departures so far. Recheck them from time to time, because a
 | A note from a side session or a fork is reported to the user | Report a side session's state in one line, and nothing for a fork the user created | `CLAUDE.md`: Sessions and worktrees |
 | Rewind notes say to check files the discarded turns may have changed | Ignore them | `CLAUDE.md`: Sessions and worktrees |
 | Auto-memory saves corrections and preferences | Propose the change in `AGENTS.md` or these dotfiles | `CLAUDE.md`: Memory |
-| `show_pane` opens only files in folders granted to the session | Write absolute paths, not `~` paths, and grant a folder only before `show_pane` | `CLAUDE.md`: Links to files outside the working tree, [Desktop App Folder Access](#desktop-app-folder-access) |
+| `show_pane` opens only files in folders granted to the session, and the file pane refuses links to HTML files outside them | Write absolute paths, not `~` paths, and grant a folder only before linking an HTML file in it or using `show_pane` | `CLAUDE.md`: Links to files outside the working tree, [Desktop App Folder Access](#desktop-app-folder-access) |
 
 ### Worktrees
 
@@ -42,9 +42,9 @@ Claude Code manages its own worktrees under `<repo>/.claude/worktrees/` (`claude
 
 ### Desktop App Folder Access
 
-To open a file from any folder, click a link to it in Claude's message. The link works when Claude writes the absolute path, but not a path that starts with `~`. No setup is needed.
+To open a file from any folder, click a link to it in Claude's message. The link works when Claude writes the absolute path, but not a path that starts with `~`. No setup is needed, except for HTML files.
 
-Claude can also open a file in the pane by itself with `show_pane`, but only from the session's own folder or a folder granted with `request_directory`. A grant asks you to trust the folder, so Claude grants a folder only when it needs `show_pane`.
+An HTML file opens in the file pane only from the session's own folder or a folder granted with `request_directory`, while Markdown, code, and images open from anywhere. Claude can also open a file in the pane by itself with `show_pane`, with the same folder limit for every file type. A grant asks you to trust the folder, so Claude grants a folder only before it links an HTML file there or uses `show_pane`.
 
 ## Notifications
 
