@@ -11,8 +11,7 @@ Create the PR as a draft, and write its description following `ho-writing`.
 - Put related links first as bullets, e.g. `- closes <url>`, `- follow-up to <url>`, `- part of <url>`, `- stacked on <url>`, `- review artifact <url>`.
 - Put the agent marker line right after the link bullets.
 - Title follows the repo's commit convention.
-- Stack a PR that builds on another with `gh stack`, and read `gh stack --help` for its commands.
-- Land a stack with `gh stack merge <pr> --yes --squash`, which merges that PR and every PR below it in one all-or-nothing operation. Merging them one by one leaves each upper PR to be updated after the one below it is squashed. Mark every PR ready first, because a stack with a draft is refused.
+- Stack a PR that builds on another with `gh stack`, and merge the stack with it too. Read `gh stack --help` for its commands.
 
 ## Scope
 
