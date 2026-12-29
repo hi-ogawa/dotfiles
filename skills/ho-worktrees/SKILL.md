@@ -56,6 +56,7 @@ When starting another session for branch work, start it in the main worktree, no
 A merge or close settles a PR, so the steps below bring its remote branch and the local worktrees in line.
 
 - **Merging**: merge with `gh pr merge` without `--delete-branch`, because it then tries to check out `main` in the PR's worktree, and git refuses while the main worktree has it. The repository's auto-delete setting, or `git push origin --delete <branch>`, removes the remote branch.
+- **Merging a stack**: merge with `gh stack merge <pr> --yes --squash`, which lands that PR and every PR below it in one all-or-nothing operation. Merging them one by one with `gh pr merge` leaves each upper PR to be updated after the one below it is squashed. Mark every PR ready first, because a stack with a draft is refused.
 - **Fast-forwarding**: when a PR lands in `main`, fast-forward the main worktree if it is on `main` and clean. When a PR lands in another branch, such as the base of a stacked PR, fast-forward the worktree that has that branch checked out, if it is clean.
 - **Removing the worktree**: when a PR the session worked on is merged or closed, also remove its worktree and local branch if the worktree is clean, even when the session runs inside it. Merging or closing settles what the worktree was for, so this needs no confirmation.
 
