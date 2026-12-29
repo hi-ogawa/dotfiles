@@ -1,7 +1,7 @@
 ---
 name: ho-pr
 description: >-
-  Create a draft pull request with a description in the user's style. Use whenever creating a pull request or writing a PR description.
+  Create a draft pull request with a description in the user's style. Use whenever creating or merging a pull request or writing a PR description.
 ---
 
 # Pull Request
@@ -12,6 +12,7 @@ Create the PR as a draft, and write its description following `ho-writing`.
 - Put the agent marker line right after the link bullets.
 - Title follows the repo's commit convention.
 - Stack a PR that builds on another with `gh stack`, and read `gh stack --help` for its commands.
+- Land a stack with `gh stack merge <pr> --yes --squash`, which merges that PR and every PR below it in one all-or-nothing operation. Merging them one by one leaves each upper PR to be updated after the one below it is squashed. Mark every PR ready first, because a stack with a draft is refused.
 
 ## Scope
 
