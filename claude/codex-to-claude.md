@@ -21,24 +21,20 @@ To branch off a session running in another tmux pane, open a second pane and run
 
 ## Background Sessions
 
-Claude Code can run sessions detached from the terminal, which Codex does not do. `wtmux` covers the same ground without depending on any one agent CLI, because it runs any command in a named tmux window shared across a repository's worktrees. The local workflow stays on `wtmux` for now, so this section records the contrast rather than a switch.
+Claude Code can run sessions detached from the terminal, which Codex does not do. A background session stays hidden until attached.
 
-| Action | `wtmux` | Claude Code |
-| --- | --- | --- |
-| Start a session | `wtmux run --name <name> --no-wait -- claude '<prompt>'` | `claude --bg '<prompt>'` |
-| List sessions | `wtmux list` | `claude agents` |
-| Follow a session | Switch to its tmux window | `claude attach <id>` |
-| Read recent output | `wtmux logs --name <name>` | `claude logs <id>` |
-| Stop a session | `wtmux stop --name <name>` | `claude stop <id>`, which keeps the conversation |
-| Branch off the current session | Not covered | `/fork [prompt]`, which copies the conversation into a background session |
+| Action | Claude Code |
+| --- | --- |
+| Start a session | `claude --bg '<prompt>'` |
+| List sessions | `claude agents` |
+| Follow a session | `claude attach <id>` |
+| Read recent output | `claude logs <id>` |
+| Stop a session | `claude stop <id>`, which keeps the conversation |
+| Continue a session in the background | `claude --bg -r <session-id>` |
+| Branch off the current session | `/fork [prompt]`, which copies the conversation into a background session |
+| Remove a session and its worktree | `claude rm <id>` |
 
-The main differences:
-
-- `wtmux` works the same for OpenCode, Codex, Claude Code, and non-agent commands such as dev servers, while Claude background sessions only manage Claude.
-- `wtmux` windows are ordinary tmux windows, so every session is visible and interactive without attaching. Claude background sessions run hidden until attached.
-- Claude background sessions know about the conversation, so they can continue or copy a session (`claude --bg -r <session-id>`, `/fork`) and remove their worktree on `claude rm`. `wtmux` only knows about the command it runs.
-
-Choose between a fork and a fresh [handoff](../skills/ho-background-jobs/references/handoff.md) by how much context the new session needs. A fork inherits the whole conversation, while a handoff starts clean from a short prompt the agent writes. With `wtmux`, a fork can still run in a shared window as `wtmux run --name <name> --no-wait -- claude -r <session-id> --fork-session`.
+Choose between a fork and a fresh session by how much context the new session needs. A fork inherits the whole conversation, while a fresh session starts clean from a short prompt.
 
 ## Worktree Scoping
 

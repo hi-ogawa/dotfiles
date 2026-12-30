@@ -8,7 +8,6 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 # Platform file mappings
 FILES_LINUX=(
-  "bin/wtmux.mjs:$HOME/.local/bin/wtmux"
   "shell/.bashrc:$HOME/.bashrc"
   "shell/.zshrc:$HOME/.zshrc"
   "tmux/.tmux.conf:$HOME/.tmux.conf"
