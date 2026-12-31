@@ -1,6 +1,7 @@
 {
   "theme": "dark",
   "preferredNotifChannel": "notifications_disabled",
+  "disableClaudeAiConnectors": true,
   "attribution": {
     "pr": ""
   },
