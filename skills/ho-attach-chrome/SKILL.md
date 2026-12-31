@@ -6,7 +6,7 @@ description: >-
 
 # Attach to the User's Chrome
 
-Attach with `playwright-cli attach --extension=chrome`, following https://playwright.dev/agent-cli/commands/attach#browser-extension. That page also describes remote debugging, which is a different route.
+Attach with `playwright-cli attach --extension=chrome`. The CLI comes with its own skill, and `playwright-cli --help` prints the path to it, relative to the current folder. Next to that file, `references/session-management.md` explains attaching through the extension, choosing a profile, and detaching.
 
 - **Approval**: the user approves each attach in Chrome within 30 seconds, so prepare the content first and tell them right before attaching. A `--config` file with `{ "browser": { "cdpTimeout": 60000 } }` allows 60 seconds.
 - **Uploads**: they need "Allow access to file URLs" turned on for the extension at `chrome://extensions`. Without it, a failed upload blocks the tab until you detach.
