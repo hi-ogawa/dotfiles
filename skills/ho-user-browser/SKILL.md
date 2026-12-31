@@ -1,10 +1,10 @@
 ---
-name: ho-attach-chrome
+name: ho-user-browser
 description: >-
   Attach to the user's running Chrome through the Playwright extension, to work in their logged-in tabs. Use when a task needs a page behind the user's login or the current state of a tab they have open, before trying any other browser, or when the user mentions the Playwright extension.
 ---
 
-# Attach to the User's Chrome
+# User's Browser
 
 Attach with `playwright-cli attach --extension=chrome`. The CLI comes with its own skill, and `playwright-cli --help` prints the path to it, relative to the current folder. Next to that file, `references/session-management.md` explains attaching through the extension, choosing a profile, and detaching.
 

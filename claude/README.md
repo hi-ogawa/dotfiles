@@ -32,7 +32,7 @@ The table lists the departures so far. Recheck them from time to time, because a
 | A note from a side session or a fork is reported to the user | Report a side session's state in one line, and nothing for a fork the user created | `CLAUDE.md`: Sessions and worktrees |
 | Rewind notes say to check files the discarded turns may have changed | Ignore them | `CLAUDE.md`: Sessions and worktrees |
 | Auto-memory saves corrections and preferences | Propose the change in `AGENTS.md` or these dotfiles | `CLAUDE.md`: Memory |
-| The built-in browser is used for every page, although its profile lacks the user's logins | Attach to the everyday Chrome for pages behind a login | [ho-attach-chrome](../skills/ho-attach-chrome/SKILL.md) |
+| The built-in browser is used for every page, although its profile lacks the user's logins | Attach to the everyday Chrome for pages behind a login | [ho-user-browser](../skills/ho-user-browser/SKILL.md) |
 | `show_pane` opens only files in folders granted to the session, and the file pane refuses links to HTML files outside them | Write absolute paths, not `~` paths, and grant a folder only before linking an HTML file in it or using `show_pane` | `CLAUDE.md`: Links to files outside the working tree, [Desktop App Folder Access](#desktop-app-folder-access) |
 
 ### Worktrees
