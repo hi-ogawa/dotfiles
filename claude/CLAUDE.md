@@ -41,6 +41,15 @@ Sessions start, fork, report, and rewind in ways the app's defaults don't match,
 
 Do not save corrections, conventions, or preferences to auto-memory, because only Claude sessions in one project ever see it, so other agents and sessions repeat the mistakes the user already corrected. Propose the change where every agent reads it instead: the repository's AGENTS.md for conventions about that codebase, or the user-level instructions and skills in the dotfiles repository for preferences that apply everywhere.
 
+# Pages behind the user's login
+
+The desktop app defaults to its built-in browser, which has its own profile, so the user's accounts are usually signed out there. For a page that needs the user's login, such as a form in one of their accounts, use their everyday Chrome through the Playwright extension instead. The built-in browser stays the default for public pages and local development.
+
+- **Attaching**: `playwright-cli list --all` shows which Chrome profiles have the extension, and `playwright-cli attach --extension=chrome --session=<name>` connects to it. The user approves each attach on a page in Chrome, within 30 seconds by default, so prepare the content first and tell the user right before attaching. A `--config` file with `{ "browser": { "cdpTimeout": 60000 } }` allows 60 seconds.
+- **Working folder**: run it from a scratch folder, because it writes snapshots and logs into the current one.
+- **Uploads**: they work only when the extension has "Allow access to file URLs" turned on. Without it, a failed upload blocks the tab until you detach.
+- **Handing back**: leave submitting, sending, and buying to the user. Detach when done, which keeps the tab open as you left it.
+
 # Scratch files
 
 Keep scratch files outside the repository, for example in a temporary directory. Do not put them under `.claude/`, and do not add rules to `.git/info/exclude` or any ignore file to hide them, because the user then loses track of them. The exception is a `.claude/launch.json` that the Browser pane needs, which you delete when the task is done. `.claude/worktrees/` may still hold app worktrees from earlier sessions, which the app manages. Leave them alone, neither using nor removing them.
