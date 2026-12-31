@@ -32,6 +32,7 @@ The table lists the departures so far. Recheck them from time to time, because a
 | A note from a side session or a fork is reported to the user | Report a side session's state in one line, and nothing for a fork the user created | `CLAUDE.md`: Sessions and worktrees |
 | Rewind notes say to check files the discarded turns may have changed | Ignore them | `CLAUDE.md`: Sessions and worktrees |
 | Connectors from claude.ai, such as Gmail and Google Drive, load into every session | Turn them off and use CLIs such as `gws`, so agents don't choose between two tools for the same job | `settings.json`: `disableClaudeAiConnectors` |
+| A session gets only the date, so it can't tell how much time passed between messages | Add the time to every message | `settings.json`: `UserPromptSubmit` hook, [Message Time](#message-time) |
 | Auto-memory saves corrections and preferences | Propose the change in `AGENTS.md` or these dotfiles | `CLAUDE.md`: Memory |
 | `show_pane` opens only files in folders granted to the session, and the file pane refuses links to HTML files outside them | Write absolute paths, not `~` paths, and grant a folder only before linking an HTML file in it or using `show_pane` | `CLAUDE.md`: Links to files outside the working tree, [Desktop App Folder Access](#desktop-app-folder-access) |
 
@@ -46,6 +47,12 @@ Claude Code manages its own worktrees under `<repo>/.claude/worktrees/` (`claude
 To open a file from any folder, click a link to it in Claude's message. The link works when Claude writes the absolute path, but not a path that starts with `~`. No setup is needed, except for HTML files.
 
 An HTML file opens in the file pane only from the session's own folder or a folder granted with `request_directory`, while Markdown, code, and images open from anywhere. Claude can also open a file in the pane by itself with `show_pane`, with the same folder limit for every file type. A grant asks you to trust the folder, so Claude grants a folder only before it links an HTML file there or uses `show_pane`.
+
+## Message Time
+
+The `UserPromptSubmit` hook in `settings.json` runs `date`, and Claude Code adds its output to each message as context. Agents then know the time and how long ago the last message was, which matters in threads that stay open for hours or days. The time is in the machine's own timezone.
+
+- [UserPromptSubmit hook](https://code.claude.com/docs/en/hooks#userpromptsubmit)
 
 ## Notifications
 
