@@ -34,6 +34,7 @@ The table lists the departures so far. Recheck them from time to time, because a
 | Connectors from claude.ai, such as Gmail and Google Drive, load into every session | Turn them off and use CLIs such as `gws`, so agents don't choose between two tools for the same job | `settings.json`: `disableClaudeAiConnectors` |
 | A session gets only the date, so it can't tell how much time passed between messages | Add the time to every message | `settings.json`: `UserPromptSubmit` hook, [Message Time](#message-time) |
 | Auto-memory saves corrections and preferences | Propose the change in `AGENTS.md` or these dotfiles | `CLAUDE.md`: Memory |
+| The built-in browser is the default for every page. It keeps its own logins, separate from the everyday Chrome and shared by all desktop app sessions | Attach to the everyday Chrome for pages behind a login, because it is already signed in and the user approves each connection | [ho-user-browser](../skills/ho-user-browser/SKILL.md) |
 | `show_pane` opens only files in folders granted to the session, and the file pane refuses links to HTML files outside them | Write absolute paths, not `~` paths, and grant a folder only before linking an HTML file in it or using `show_pane` | `CLAUDE.md`: Links to files outside the working tree, [Desktop App Folder Access](#desktop-app-folder-access) |
 
 ### Worktrees
