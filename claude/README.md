@@ -77,13 +77,13 @@ Claude Code also has built-in desktop notifications in iTerm2, Ghostty, and Kitt
 
 ## Session Export
 
-Claude Code keeps session transcripts as JSONL under `~/.claude/projects` and deletes them after 30 days by default. To keep the conversations for longer, export them to Markdown from time to time:
+Claude Code keeps session transcripts as JSONL under `~/.claude/projects`. `cleanupPeriodDays` in `settings.json` stops it from deleting them after 30 days, but they are large, hard to read, and only on one machine. To keep a readable copy elsewhere, export the conversations to Markdown from time to time:
 
 ```bash
 node claude/export-sessions.mjs <output-dir>
 ```
 
-Each session becomes one file in a folder per month, with the messages in full and one line per tool call. Tool output, thinking, images, and subagent transcripts are left out, and so are sessions that ran in the temp directory. A rerun updates the sessions that are still on disk and keeps the files of those already deleted.
+Each session becomes one file in a folder per month, with the messages in full and one line per tool call. Tool output, thinking, images, and subagent transcripts are left out, and so are sessions that ran in the temp directory. A rerun updates the sessions that are still on disk and keeps the files of those that are gone.
 
 The script redacts common key formats, but it can't recognize a password, so keep the output private.
 
