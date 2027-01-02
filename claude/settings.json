@@ -2,6 +2,7 @@
   "theme": "dark",
   "preferredNotifChannel": "notifications_disabled",
   "disableClaudeAiConnectors": true,
+  "cleanupPeriodDays": 3650,
   "attribution": {
     "pr": ""
   },
