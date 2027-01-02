@@ -4,6 +4,7 @@
 
 - `settings.json` - Shared settings for `~/.claude/settings.json`. Merge by hand because the local file keeps machine-specific keys such as `env`
 - `notify.mjs` - Desktop notification hook script
+- `export-sessions.mjs` - Exports session transcripts to Markdown
 - `CLAUDE.md` - Synced to `~/.claude/CLAUDE.md`
 
 `CLAUDE.md` is maintained separately from `../codex/AGENTS.md` and `../opencode/AGENTS.md`, so port shared sections by hand. It has no attribution rules. `settings.json` sets `attribution.pr` to an empty string, so pull request descriptions carry no Claude Code line, while commits keep the default `Co-Authored-By` trailer.
@@ -73,6 +74,18 @@ Claude Code also has built-in desktop notifications in iTerm2, Ghostty, and Kitt
 
 - [Terminal notifications](https://code.claude.com/docs/en/terminal-config#get-a-terminal-bell-or-notification)
 - [Notification hook](https://code.claude.com/docs/en/hooks#notification)
+
+## Session Export
+
+Claude Code keeps session transcripts as JSONL under `~/.claude/projects` and deletes them after 30 days by default. To keep the conversations for longer, export them to Markdown from time to time:
+
+```bash
+node claude/export-sessions.mjs <output-dir>
+```
+
+Each session becomes one file in a folder per month, with the messages in full and one line per tool call. Tool output, thinking, images, and subagent transcripts are left out, and so are sessions that ran in the temp directory. A rerun updates the sessions that are still on disk and keeps the files of those already deleted.
+
+The script redacts common key formats, but it can't recognize a password, so keep the output private.
 
 ## See Also
 
