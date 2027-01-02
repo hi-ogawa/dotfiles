@@ -34,7 +34,7 @@ The table lists the departures so far. Recheck them from time to time, because a
 | Rewind notes say to check files the discarded turns may have changed | Ignore them | `CLAUDE.md`: Sessions and worktrees |
 | Connectors from claude.ai, such as Gmail and Google Drive, load into every session | Turn them off and use CLIs such as `gws`, so agents don't choose between two tools for the same job | `settings.json`: `disableClaudeAiConnectors` |
 | A session gets only the date, so it can't tell how much time passed between messages | Add the time to every message | `settings.json`: `UserPromptSubmit` hook, [Message Time](#message-time) |
-| Session transcripts are deleted after 30 days | Keep them for 180 days, so there is time to export the conversations to Markdown first | `settings.json`: `cleanupPeriodDays`, [Session Export](#session-export) |
+| Session transcripts are deleted after 30 days | Keep them for about 10 years, and delete old ones by hand after exporting the conversations to Markdown | `settings.json`: `cleanupPeriodDays`, [Session Export](#session-export) |
 | Auto-memory saves corrections and preferences | Propose the change in `AGENTS.md` or these dotfiles | `CLAUDE.md`: Memory |
 | The built-in browser is the default for every page. It keeps its own logins, separate from the everyday Chrome and shared by all desktop app sessions | Attach to the everyday Chrome for pages behind a login, because it is already signed in and the user approves each connection | [ho-user-browser](../skills/ho-user-browser/SKILL.md) |
 | `show_pane` opens only files in folders granted to the session, and the file pane refuses links to HTML files outside them | Write absolute paths, not `~` paths, and grant a folder only before linking an HTML file in it or using `show_pane` | `CLAUDE.md`: Links to files outside the working tree, [Desktop App Folder Access](#desktop-app-folder-access) |
@@ -77,15 +77,21 @@ Claude Code also has built-in desktop notifications in iTerm2, Ghostty, and Kitt
 
 ## Session Export
 
-Claude Code keeps session transcripts as JSONL under `~/.claude/projects`. They are large and hard to read, so they are kept only for a while, and a Markdown export keeps the conversations for good. Claude Code deletes a transcript after the 180 days set by `cleanupPeriodDays` in `settings.json`, so run the export every few months:
+Claude Code keeps session transcripts as JSONL under `~/.claude/projects`. They are large and hard to read, so export the conversations to Markdown from time to time:
 
 ```bash
 node claude/export-sessions.mjs <output-dir>
 ```
 
-Each session becomes one file in a folder per month, with the messages in full and one line per tool call. Tool output, thinking, images, and subagent transcripts are left out, and so are sessions that ran in the temp directory. A rerun updates the sessions that are still on disk and keeps the files of those that Claude Code has deleted.
+Each session becomes one file in a folder per month, with the messages in full and one line per tool call. Tool output, thinking, images, and subagent transcripts are left out, and so are sessions that ran in the temp directory. A rerun updates the sessions that are still on disk and keeps the files of those already deleted.
 
 The script redacts common key formats, but it can't recognize a password, so keep the output private.
+
+After an export, delete old transcripts to free the space. `cleanupPeriodDays` in `settings.json` keeps Claude Code from deleting them first, because it doesn't know what has been exported. This command deletes files that were last written more than 30 days ago, and a deleted session can no longer be resumed. It skips `memory/`, where Claude Code keeps its auto-memory. Replace `-delete` with `-print` to see the files first.
+
+```bash
+find ~/.claude/projects -type f -mtime +30 -not -path '*/memory/*' -delete
+```
 
 ## See Also
 
